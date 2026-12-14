@@ -1,0 +1,133 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { SpecBrand } from "./brands";
+import type { SpecTocItem } from "./load-spec";
+
+type Props = {
+  brands: SpecBrand[];
+  activeSlug: string;
+  toc: SpecTocItem[];
+};
+
+// 본문에서 지금 보고 있는 h2 를 찾는다.
+function useActiveHeading(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+
+  useEffect(() => {
+    const headings = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (headings.length === 0) return;
+
+    const update = () => {
+      let current = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 120) current = heading.id;
+      }
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [ids]);
+
+  return active;
+}
+
+export function SpecSidebar({ brands, activeSlug, toc }: Props) {
+  const [ids] = useState(() => toc.map((item) => item.id));
+  const activeId = useActiveHeading(ids);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      {/* 모바일: 상단 바에서 목차 열기 */}
+      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-white/95 px-4 py-3 backdrop-blur md:hidden">
+        <Link href="/spec" className="text-sm font-bold text-ink">
+          더비서 개발 명세
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          aria-controls="spec-nav"
+          className="rounded-md border border-line px-3 py-1.5 text-sm font-medium text-ink"
+        >
+          {open ? "닫기" : "목차"}
+        </button>
+      </div>
+
+      <nav
+        id="spec-nav"
+        aria-label="브랜드와 목차"
+        className={`${open ? "block" : "hidden"} border-b border-line bg-subtle md:sticky md:top-0 md:block md:h-screen md:w-72 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0`}
+      >
+        <div className="hidden px-5 pt-6 pb-4 md:block">
+          <Link href="/" className="text-xs font-medium text-muted hover:text-ink">
+            더비서
+          </Link>
+          <p className="mt-1 text-base font-bold text-ink">개발 명세</p>
+        </div>
+
+        <ul className="space-y-1 px-3 py-3 md:pt-0">
+          {brands.map((brand) => {
+            const isActive = brand.slug === activeSlug;
+            return (
+              <li key={brand.slug}>
+                <Link
+                  href={`/spec/${brand.slug}`}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`flex items-center gap-3 rounded-lg px-2 py-2 transition-colors ${
+                    isActive ? "bg-white shadow-sm ring-1 ring-line" : "hover:bg-white/70"
+                  }`}
+                >
+                  <span className="flex h-9 w-12 shrink-0 items-center justify-center rounded-md bg-white ring-1 ring-line">
+                    <Image
+                      src={brand.logo}
+                      alt=""
+                      width={44}
+                      height={28}
+                      className="h-7 w-11 object-contain"
+                    />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-bold text-ink">{brand.name}</span>
+                    <span className="block truncate text-xs text-muted">{brand.tagline}</span>
+                  </span>
+                </Link>
+
+                {isActive && toc.length > 0 && (
+                  <ol className="mt-1 mb-3 ml-[1.9rem] border-l border-line">
+                    {toc.map((item) => {
+                      const current = item.id === activeId;
+                      return (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            onClick={() => setOpen(false)}
+                            aria-current={current ? "location" : undefined}
+                            className={`-ml-px block border-l-2 py-1.5 pr-2 pl-4 text-[13px] leading-snug transition-colors ${
+                              current
+                                ? "border-brand font-semibold text-brand"
+                                : "border-transparent text-muted hover:text-ink"
+                            }`}
+                          >
+                            {item.text}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </>
+  );
+}

@@ -10,20 +10,21 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@the-besir/ui": "workspace:*",
+    "marked": "^18.4.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@the-besir/ui": "workspace:*"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@the-besir/typescript-config": "workspace:*",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "@the-besir/typescript-config": "workspace:*"
+    "typescript": "^5"
   }
 }
