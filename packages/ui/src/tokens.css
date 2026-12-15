@@ -1,0 +1,184 @@
+/*
+ * 더비서 색 체계 — 원색 단계 (primitive)
+ * 한 색은 세 구간으로 나뉜다.
+ *   파스텔 25~300  : 옅은 면, 칩 바탕, 일러스트 면
+ *   비비드 400~600 : 그 색이 가장 선명한 밝기에서 뽑은 값. 점 · 아이콘 · 채운 면
+ *   딥 700~900     : 옅은 면 위 글자, 어두운 면
+ * 파스텔과 딥은 색이 달라도 같은 번호면 같은 밝기다. 비비드는 색마다 밝기가 다르다
+ * (옐로 · 라임 · 그린 · 틸 · 스카이의 600은 흰 글자가 안 올라간다. 어두운 글자를 쓴다).
+ * 화면에서는 이 값을 직접 쓰지 않고, 역할 토큰(globals.css)을 거쳐 쓴다.
+ */
+:root {
+  --red-25: #fff9f9;
+  --red-50: #fff4f3;
+  --red-100: #ffe9e7;
+  --red-200: #fed9d5;
+  --red-300: #fec4bf;
+  --red-400: #fe6b68;
+  --red-500: #fe1b36;
+  --red-600: #d30929;
+  --red-700: #a91122;
+  --red-800: #7c121a;
+  --red-900: #520d10;
+
+  --vermilion-25: #fff9f8;
+  --vermilion-50: #fff4f1;
+  --vermilion-100: #ffe9e3;
+  --vermilion-200: #fedace;
+  --vermilion-300: #fec5b4;
+  --vermilion-400: #fe7d55;
+  --vermilion-500: #f65008;
+  --vermilion-600: #cd4105;
+  --vermilion-700: #9b330b;
+  --vermilion-800: #72260c;
+  --vermilion-900: #4c1908;
+
+  --orange-25: #fffaf6;
+  --orange-50: #fff5ed;
+  --orange-100: #ffeadc;
+  --orange-200: #fedbc2;
+  --orange-300: #fec89f;
+  --orange-400: #fe9a43;
+  --orange-500: #e8800b;
+  --orange-600: #c46a07;
+  --orange-700: #86490b;
+  --orange-800: #62350c;
+  --orange-900: #412308;
+
+  --yellow-25: #fffdee;
+  --yellow-50: #fffcde;
+  --yellow-100: #fff8be;
+  --yellow-200: #fff197;
+  --yellow-300: #feea70;
+  --yellow-400: #ffe44d;
+  --yellow-500: #fed114;
+  --yellow-600: #f9bd11;
+  --yellow-700: #be7c18;
+  --yellow-800: #8d5417;
+  --yellow-900: #5e3310;
+
+  --lime-25: #f8fdf3;
+  --lime-50: #f1fbe8;
+  --lime-100: #e4f6ce;
+  --lime-200: #d1f0ab;
+  --lime-300: #b9e67e;
+  --lime-400: #a7ec14;
+  --lime-500: #94d110;
+  --lime-600: #7eb30c;
+  --lime-700: #47660c;
+  --lime-800: #344b0d;
+  --lime-900: #223108;
+
+  --green-25: #f6fdf7;
+  --green-50: #edfbf0;
+  --green-100: #d9f8e0;
+  --green-200: #bdf3ca;
+  --green-300: #99eaaf;
+  --green-400: #16f17f;
+  --green-500: #12d570;
+  --green-600: #0db65e;
+  --green-700: #0f6d38;
+  --green-800: #0f5029;
+  --green-900: #0b341a;
+
+  --teal-25: #f3fdfb;
+  --teal-50: #e8fcf8;
+  --teal-100: #cef9f1;
+  --teal-200: #a8f5e7;
+  --teal-300: #71edda;
+  --teal-400: #17eed6;
+  --teal-500: #13d3bd;
+  --teal-600: #0eb4a2;
+  --teal-700: #0f695e;
+  --teal-800: #0f4d45;
+  --teal-900: #0b332d;
+
+  --sky-25: #f6fcff;
+  --sky-50: #edf9ff;
+  --sky-100: #dbf3ff;
+  --sky-200: #c0eafe;
+  --sky-300: #9cdffe;
+  --sky-400: #3dcafe;
+  --sky-500: #0eb1e5;
+  --sky-600: #0a95c1;
+  --sky-700: #0e6481;
+  --sky-800: #0f495e;
+  --sky-900: #0a303e;
+
+  --cobalt-25: #f9fbff;
+  --cobalt-50: #f3f7ff;
+  --cobalt-100: #e6efff;
+  --cobalt-200: #d5e4fe;
+  --cobalt-300: #bed5fe;
+  --cobalt-400: #659afe;
+  --cobalt-500: #3d7efd;
+  --cobalt-600: #035af7;
+  --cobalt-700: #0e4ec8;
+  --cobalt-800: #0f3a90;
+  --cobalt-900: #0d275c;
+
+  --violet-25: #fafaff;
+  --violet-50: #f5f6ff;
+  --violet-100: #ecedff;
+  --violet-200: #dfe0fe;
+  --violet-300: #cecffe;
+  --violet-400: #928bfe;
+  --violet-500: #7c6afd;
+  --violet-600: #6838fd;
+  --violet-700: #553cc4;
+  --violet-800: #3d2e8d;
+  --violet-900: #27205a;
+
+  --purple-25: #fcfaff;
+  --purple-50: #f9f4ff;
+  --purple-100: #f3eaff;
+  --purple-200: #ebdbfe;
+  --purple-300: #e1c8fe;
+  --purple-400: #bc74fe;
+  --purple-500: #ae45fd;
+  --purple-600: #9609e5;
+  --purple-700: #772bb1;
+  --purple-800: #572380;
+  --purple-900: #381952;
+
+  --pink-25: #fff9fb;
+  --pink-50: #fff3f8;
+  --pink-100: #ffe7f1;
+  --pink-200: #fed6e8;
+  --pink-300: #febfdc;
+  --pink-400: #fe67b8;
+  --pink-500: #fa0da6;
+  --pink-600: #cf0989;
+  --pink-700: #9f1069;
+  --pink-800: #75114d;
+  --pink-900: #4d0e32;
+
+  /* 뉴트럴: 색 기운이 없는 회색. 색이 섞이면 안 되는 곳에 쓴다 */
+  --neutral-25: #fcfcfc;
+  --neutral-50: #fafafa;
+  --neutral-100: #f3f3f3;
+  --neutral-200: #e8e8e8;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a4a4a4;
+  --neutral-500: #777777;
+  --neutral-600: #585858;
+  --neutral-700: #3d3d3d;
+  --neutral-800: #262626;
+  --neutral-900: #161616;
+  --neutral-950: #0d0d0d;
+
+  /* 쿨 뉴트럴: 파란 기가 도는 회색. 랜딩의 바탕 · 글자 · 선은 이쪽을 쓴다.
+     한 화면 영역 안에서는 뉴트럴과 섞지 않는다 */
+  --cool-25: #fcfcfe;
+  --cool-50: #f8fafd;
+  --cool-100: #f1f4f8;
+  --cool-200: #e4e8ee;
+  --cool-300: #cfd5dc;
+  --cool-400: #9ea5b0;
+  --cool-500: #6f7885;
+  --cool-600: #505966;
+  --cool-700: #363e49;
+  --cool-800: #21272f;
+  --cool-900: #12161c;
+  --cool-950: #0a0d12;
+}
