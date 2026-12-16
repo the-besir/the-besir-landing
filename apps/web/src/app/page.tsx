@@ -1,338 +1,461 @@
+import { VoiceWave } from "@/components/voice-wave";
+import type { CSSProperties, ReactNode } from "react";
 import { ButtonLink } from "@the-besir/ui/button";
+import { Check, CornerDownRight, MapPin, MessageCircle, Send, Star } from "lucide-react";
+import { HeroDemo } from "@/components/demo/hero-demo";
+import { OfficeDemo } from "@/components/demo/office-demo";
+import { OrderDemo } from "@/components/demo/order-demo";
+import { ExampleNote } from "@/components/demo/parts";
+import { ReviewDemo } from "@/components/demo/review-demo";
+import { RoutineDemo } from "@/components/demo/routine-demo";
+import { SalesDemo } from "@/components/demo/sales-demo";
+import { SnsLocalDemo } from "@/components/demo/sns-local-demo";
+import { SnsPostDemo } from "@/components/demo/sns-post-demo";
+import { SnsReplyDemo } from "@/components/demo/sns-reply-demo";
+import { VoiceDemo } from "@/components/demo/voice-demo";
+import { Reveal } from "@/components/reveal";
+import { SiteHeader } from "@/components/site-header";
 
 // 도입 상담 연락처 (mailto: 또는 폼 링크). 비어 있으면 상담 버튼을 숨긴다.
 const CONTACT_HREF = "";
+const NAV = [
+  ["#features", "기능"],
+  ["#sns", "SNS 자동화"],
+  ["#order", "발주 자동화"],
+  ["#voice", "음성 비서"],
+  ["#office", "AI 오피스"],
+] as const;
 
-const problems = [
-  { title: "흩어진 데이터", body: "POS · 배달 · 네이버 · 인스타 · 스레드 · 발주를 매번 엑셀로 취합" },
-  { title: "매장마다 다른 마케팅", body: "플레이스 · 인스타 · 스레드 운영이 매장 재량에 맡겨짐" },
-  { title: "쌓이는 리뷰와 댓글", body: "답글이 늦어지고, 부정 리뷰는 뒤늦게 발견" },
-  { title: "끝없는 루틴 업무", body: "발주 확인 · 매출 마감 · 보고가 매일 반복" },
-];
+const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
 
-const coreFeatures = [
-  {
-    tag: "AUTO_01",
-    title: "실시간 매출",
-    body: "POS 연동으로 전 매장 매출을 10분마다 자동 수집. 일 · 월 · 연 매출, 시간대별 매출, 매장 · 메뉴 순위, 월말 예상까지.",
-    points: ["매출 캘린더 · 전년 대비", "메뉴 판매 분석 · 주문률", "위험 매장 진단 알림"],
-  },
-  {
-    tag: "AUTO_02",
-    title: "마케팅 자동화",
-    body: "게시물 초안을 만들고, 승인하면 예약 시간에 자동 게시. 매장 주변 지역 계정과 꾸준히 소통합니다.",
-    points: ["네이버 플레이스 · 인스타 · 스레드", "매장별 계정 운영", "채널별 성과 분석"],
-  },
-  {
-    tag: "AUTO_03",
-    title: "자동 리뷰",
-    body: "전 매장 리뷰를 모아 긍정 · 부정으로 나누고, 리뷰에 맞춘 사람 같은 답글 초안을 준비합니다.",
-    points: ["부정 리뷰 우선 알림", "답글 초안 → 승인 → 자동 등록", "인스타 · 스레드 댓글 답글"],
-  },
-  {
-    tag: "AUTO_04",
-    title: "루틴 업무 자동화",
-    body: "발주 현황, 매출 마감, 업무 보고처럼 매일 반복되는 일을 AI가 정해진 시간에 처리합니다.",
-    points: ["발주 시스템 연동 · 미발주 매장", "매일 4번 자동 보고", "브랜드별 반복 업무 맞춤"],
-  },
-];
-
-const moreFeatures = [
-  { title: "상권 · 경쟁 분석", body: "지도에서 상권을 그리고 주변 경쟁점 · 영업지역 겹침 확인" },
-  { title: "AI 상담", body: "법률 · 상표 · 가맹 분쟁 · 계약서 1차 검토 (최종 판단은 전문가)" },
-  { title: "점주 앱", body: "PIN 로그인, 음성 발주, 정산 · 공지, 전자 동의서 서명" },
-  { title: "AI 본사 오피스", body: "7개 팀 · AI 직원 24명이 업무를 하고 결재를 올립니다" },
-];
-
-const inputs = ["POS 매출", "발주 시스템", "네이버 플레이스", "인스타그램", "스레드", "카카오 채널"];
-
-const outputs = [
-  { title: "더비서 앱", body: "대표 · 본사 대시보드 + 음성 비서" },
-  { title: "점주 앱", body: "매장별 발주 · 매출 · 정산" },
-  { title: "AI 본사 오피스", body: "7개 팀 · AI 직원 24명" },
-];
-
-const stats = [
-  { value: "8곳", label: "매장 연동", note: "7곳 POS 자동 수집" },
-  { value: "10분", label: "수집 주기", note: "매출 · 리뷰 · SNS" },
-  { value: "7,800+", label: "네이버 리뷰 수집", note: "자동 수집 · 답글 초안" },
-  { value: "+114%", label: "본사 인스타 상호작용", note: "광고 없이, 전월 대비" },
-];
-
-const steps = [
-  { title: "데모", body: "브랜드 이름으로 바로 시연" },
-  { title: "파일럿", body: "일부 매장부터 먼저 연동" },
-  { title: "전 매장 확대", body: "모든 매장 · 채널 연결" },
-  { title: "맞춤 개발", body: "필요한 기능은 직접 만들어 반영" },
-];
-
-const faqs = [
-  {
-    q: "AI가 브랜드 이름으로 마음대로 글을 올리나요?",
-    a: "아니요. AI는 초안을 만들고, 결정은 사람이 합니다. 브랜드 이름으로 나가는 게시물과 답글은 승인한 것만 게시됩니다.",
-  },
-  {
-    q: "계정과 매출 데이터는 안전한가요?",
-    a: "계정 비밀번호는 암호화해서 보관하고, POS 비밀번호는 서버에 두지 않습니다. 브랜드별로 권한을 분리합니다.",
-  },
-  {
-    q: "우리 브랜드에 맞게 바꿀 수 있나요?",
-    a: "같은 엔진에 브랜드 로고 · 메뉴 · 호출어만 바꿔 씁니다. 필요한 기능은 요청 → 설계 → 개발 → 반영 순서로 맞춤 개발합니다.",
-  },
-  {
-    q: "AI 상담 답변을 그대로 믿어도 되나요?",
-    a: "AI 상담은 1차 자문입니다. 답변 끝에 변호사 · 변리사 · 가맹거래사 확인을 안내하고, 최종 판단은 전문가가 합니다.",
-  },
-];
-
-function SectionHeading({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
+function Bars() {
   return (
-    <div className="max-w-2xl">
-      <p className="text-sm font-bold tracking-widest text-brand">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {body && <p className="mt-4 text-lg text-muted text-pretty">{body}</p>}
-    </div>
+    <span aria-hidden className="ic-bars">
+      {[45, 70, 55, 100, 80].map((h, i) => (
+        <i key={i} style={{ height: `${h}%`, "--i": i } as CSSProperties} />
+      ))}
+    </span>
+  );
+}
+const Dot = ({ className }: { className: string }) => (
+  <i aria-hidden className={`ic-dot ${className}`} />
+);
+
+type Feature = {
+  id: string;
+  hue: string;
+  title: ReactNode;
+  body: string;
+  also: string[];
+  demo: ReactNode;
+};
+const features: Feature[] = [
+  {
+    id: "sales",
+    hue: "green",
+    title: (
+      <>
+        전 매장 매출을
+        <br />
+        <span className="ic ic-hue">
+          <Dot className="bg-(--hd)" />
+          10분
+        </span>{" "}
+        안에
+      </>
+    ),
+    body: "POS와 연동해 10분마다 수집하고, 매장 · 메뉴 순위와 월말 예상까지 보여 줍니다.",
+    also: ["매출 캘린더", "매장 진단", "엑셀 다운로드"],
+    demo: <SalesDemo />,
+  },
+  {
+    id: "review",
+    hue: "yellow",
+    title: (
+      <>
+        쌓이는 리뷰에
+        <br />
+        <span className="ic ic-hue">
+          <Star aria-hidden />5
+        </span>{" "}
+        사람처럼 답합니다
+      </>
+    ),
+    body: "전 매장 리뷰를 모아 부정 리뷰를 먼저 알리고, 답글 초안은 승인하면 등록합니다.",
+    also: ["긍정 · 부정 분류", "부정 리뷰 먼저 알림"],
+    demo: <ReviewDemo />,
+  },
+  {
+    id: "routine",
+    hue: "cobalt",
+    title: (
+      <>
+        매일의 보고는
+        <br />
+        <span className="ic ic-hue">
+          <Dot className="bg-(--hd)" />
+          <span className="num">22:00</span>
+        </span>{" "}
+        정해진 시간에
+      </>
+    ),
+    body: "매출 마감과 업무 보고를 하루 네 번 정리해 올리고, 미발주 매장도 함께 알립니다.",
+    also: ["발주 연동", "맞춤 반복 업무"],
+    demo: <RoutineDemo />,
+  },
+];
+
+// SNS · 마케팅 자동화: 올리고, 답하고, 먼저 인사한다
+const sns: Feature[] = [
+  {
+    id: "sns-post",
+    hue: "violet",
+    title: (
+      <>
+        초안은 AI가 쓰고
+        <br />
+        <span className="ic ic-vivid">
+          <Check aria-hidden strokeWidth={2.6} />
+          승인
+        </span>{" "}
+        한 것만 올립니다
+      </>
+    ),
+    body: "사진과 글을 갖춘 초안을 올려 두면, 승인한 것만 매장 계정에 게시합니다. 매장마다 계정을 열고 프로필까지 정리합니다.",
+    also: ["피드 · 스토리", "예약 게시", "매장별 계정"],
+    demo: <SnsPostDemo />,
+  },
+  {
+    id: "sns-reply",
+    hue: "violet",
+    title: (
+      <>
+        댓글이 달리면
+        <br />
+        <span className="ic ic-hue">
+          <CornerDownRight aria-hidden className="line" strokeWidth={2.6} />
+          답글
+        </span>
+        도 달립니다
+      </>
+    ),
+    body: "인스타그램 · 스레드 댓글에 하루 30개까지 사람처럼 답합니다. 불만과 사실 확인이 필요한 질문은 답하지 않고 담당자에게 넘깁니다.",
+    also: ["하루 최대 30개", "어려운 질문은 사람에게"],
+    demo: <SnsReplyDemo />,
+  },
+  {
+    id: "sns-local",
+    hue: "violet",
+    title: (
+      <>
+        매장 주변{" "}
+        <span className="ic ic-hue num">
+          <MapPin aria-hidden className="line" strokeWidth={2.4} />
+          30km
+        </span>
+        <br />
+        이웃에게 먼저 인사합니다
+      </>
+    ),
+    body: "매장 가까이 사는 주민과 가게 계정을 찾아 팔로우 · 좋아요 · 댓글로 먼저 다가갑니다. 광고비 없이 동네에 이름을 알립니다.",
+    also: ["인스타그램 40계정", "스레드 40계정", "채널별 성과 분석"],
+    demo: <SnsLocalDemo />,
+  },
+];
+
+// 카톡 · 문자 접수 → OCR → 엑셀 저장 → 물류 발주 · 택배 접수 (제품 담당자가 확인한 흐름)
+const order: Feature = {
+  id: "order-chat",
+  hue: "teal",
+  title: (
+    <>
+      <span className="ic ic-hue">
+        <MessageCircle aria-hidden className="line" strokeWidth={2.4} />
+        카톡 · 문자
+      </span>
+      로 온 발주
+      <br />
+      옮겨 적지 마세요
+    </>
+  ),
+  body: "점주가 카톡이나 문자로 발주를 보내면 AI가 매장과 품목, 수량을 읽어 엑셀에 저장합니다. 저장한 내용 그대로 물류 발주와 택배 접수까지 끝냅니다.",
+  also: ["OCR 자동 읽기", "엑셀 저장", "물류 발주 · 택배 접수"],
+  demo: <OrderDemo />,
+};
+
+// 화면으로 길게 보여 주지 않은 나머지 기능
+const more: { name: string; body: string; tags: string[]; stage?: string }[] = [
+  { name: "상권 분석", body: "지도에 상권을 그려 저장하고, 주소만 넣으면 건물의 추정 월매출과 기존 가맹점 영업지역이 겹치는지 확인합니다.", tags: ["반경 50m ~ 3km", "출점 후보 관리"] },
+  { name: "점주 앱", body: "점주는 말이나 글로 발주하고, 발주 현황 · 정산 · 공지를 앱 하나에서 봅니다.", tags: ["6자리 PIN", "음성 발주"] },
+  { name: "전자 동의서", body: "광고 · 판촉 동의를 손가락 서명으로 받고, 동의율을 자동으로 계산합니다.", tags: ["손가락 서명", "동의율 자동 계산"] },
+  { name: "가맹 관리", body: "가맹 개설 진행, 매장 점검, 계약서, 점주 손익까지 본사 화면에서 관리합니다.", tags: ["점검 22개 항목", "계약서 관리"] },
+  { name: "AI 상담", body: "계약서 사진이나 PDF를 올리면 법률 · 상표 · 가맹 분쟁을 1차로 검토합니다. 최종 판단은 전문가에게 받도록 안내합니다.", tags: ["1차 자문"] },
+  { name: "캘린더 · 브리핑", body: "계약 만료 · 로열티 · 세무 일정이 캘린더에 자동으로 표시되고, 아침 브리핑은 목소리로 듣습니다.", tags: ["일정 자동 표시", "음성 브리핑"] },
+  { name: "맞춤 개발", body: "브랜드에 필요한 기능은 요청을 받아 설계하고, 개발해 반영합니다.", tags: ["생산계획 연동", "행사 관리"] },
+  { name: "인테리어 ERP", body: "외식업 밖으로도 넓히고 있습니다. 상담 · 3D 시안 · 견적 · 공정을 한 흐름으로 잇습니다.", tags: ["업종 확장"], stage: "데모 단계" },
+];
+
+function FeatureArticle({ f }: { f: Feature }) {
+  return (
+    <article id={f.id} data-hue={f.hue} className={`hue-accent ${wrap} scroll-mt-20 py-20 sm:py-28`}>
+      <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
+        <Reveal as="h3" className="d2">
+          {f.title}
+        </Reveal>
+        <Reveal delay={120} className="lg:pb-2">
+          <p className="text-body-l text-ink-2 text-pretty">{f.body}</p>
+          <ul className="mt-5 flex flex-wrap gap-1.5">
+            {f.also.map((x) => (
+              <li key={x} className="rounded-[8px] bg-sunken px-2.5 py-1.5 text-label font-medium text-ink-soft">
+                {x}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+      <Reveal delay={160} className="mt-12 sm:mt-16">
+        {f.demo}
+      </Reveal>
+    </article>
   );
 }
 
-export default function Home() {
+export default function V2() {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-night/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#" className="text-lg font-extrabold text-white">
-            더비서
-          </a>
-          <nav className="hidden gap-8 text-sm text-slate-300 md:flex">
-            <a href="#features" className="hover:text-white">기능</a>
-            <a href="#pilot" className="hover:text-white">실제 운영</a>
-            <a href="#process" className="hover:text-white">도입 과정</a>
-            <a href="#faq" className="hover:text-white">FAQ</a>
-          </nav>
-          {CONTACT_HREF && (
-            <a href={CONTACT_HREF} className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-night hover:bg-slate-200">
-              도입 상담
-            </a>
-          )}
-        </div>
-      </header>
+      <SiteHeader items={NAV} contactHref={CONTACT_HREF} initialTone="dark" />
 
       <main>
-        <section className="relative overflow-hidden bg-night text-white">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_30%,rgba(37,99,235,0.35),transparent)]"
-          />
-          <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-32">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300">
-                <span className="size-1.5 rounded-full bg-emerald-400" />
-                FRANCHISE AI ECOSYSTEM
-              </p>
-              <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-balance sm:text-6xl">
-                프랜차이즈 브랜드의
-                <br />
-                24시간 AI 비서, <span className="text-blue-400">더비서</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg text-slate-300 text-pretty">
-                데이터로 성장하고, 반복 업무는 AI가 합니다. 전 매장 매출 · 마케팅 · 리뷰 · 발주를 한 화면에서.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                {CONTACT_HREF && <ButtonLink href={CONTACT_HREF}>도입 상담 받기</ButtonLink>}
-                <ButtonLink href="#features" variant="secondary" className="border-white/20 bg-white/5 text-white hover:bg-white/10">
-                  기능 살펴보기
-                </ButtonLink>
-              </div>
+        {/* 히어로: 확정된 그대로 */}
+        <section data-sec="hero" data-tone="dark" className="relative flex h-svh min-h-[600px] flex-col overflow-hidden">
+          <div className="absolute inset-x-0 top-24 sm:top-28">
+            <div className={wrap}>
+              <HeroDemo fill />
             </div>
+          </div>
+          <div aria-hidden className="fade-hero pointer-events-none absolute inset-x-0 bottom-0" />
+          <div className="relative isolate mt-auto flex w-full flex-col gap-8 px-5 pb-10 sm:px-8 sm:pb-12 lg:flex-row lg:items-end lg:justify-between lg:px-12">
+            <div aria-hidden className="fade-copy pointer-events-none" />
+            <h1 className="text-h5 font-semibold tracking-[-0.03em] sm:text-h1">
+              더비서
+              <br />
+              프랜차이즈 브랜드의 24시간 AI 비서
+              <br />
+              <span className="text-ink-3">매출부터 발주까지 한 화면에서</span>
+            </h1>
+            <div className="flex shrink-0 flex-wrap gap-2 lg:pb-2">
+              <ButtonLink href="#features" size="lg">
+                기능 살펴보기
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
 
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>오늘의 브리핑</span>
-                <span className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-emerald-400" />
-                  AI CORE ONLINE
+        {/* 선언: 화면을 채우는 두 줄, 그리고 칩이 섞인 한 문단 */}
+        <section data-sec="statement" data-tone="white">
+          <div className={`${wrap} pt-32 pb-28 text-center sm:pt-48 sm:pb-40`}>
+            <h2 className="d1">
+              <Reveal as="span" className="block">
+                매장은 늘고,
+              </Reveal>
+              <Reveal as="span" className="block" delay={120}>
+                일손은 그대로
+              </Reveal>
+            </h2>
+            <Reveal as="p" delay={200} className="lead mx-auto mt-20 max-w-[900px] text-ink-3 text-balance sm:mt-28">
+              더비서는 프랜차이즈 본사를 위한 AI 비서입니다. <span className="whitespace-nowrap text-ink">전 매장 매출을</span>{" "}
+              <span className="whitespace-nowrap text-ink">
+                <span className="ic ic-mark" data-hue="green">
+                  <Bars />
+                  10분마다
+                </span>{" "}
+                모으고,
+              </span>{" "}
+              매장 SNS는{" "}
+              <span className="whitespace-nowrap text-ink">
+                <span className="ic ic-mark" data-hue="violet">
+                  <Send aria-hidden />
+                  매일
+                </span>{" "}
+                올리고 답하고,
+              </span>{" "}
+              쌓이는 리뷰에는{" "}
+              <span className="whitespace-nowrap">
+                <span className="ic ic-mark" data-hue="yellow">
+                  <Star aria-hidden />
+                  답글 초안
                 </span>
-              </div>
-              <div className="mt-5 rounded-2xl bg-white/5 p-4">
-                <p className="text-xs text-slate-400">대표님</p>
-                <p className="mt-1 font-medium">&ldquo;어제 1등 매장 어디야?&rdquo;</p>
-              </div>
-              <div className="mt-3 rounded-2xl bg-brand/90 p-4">
-                <p className="text-xs text-blue-100">더비서</p>
-                <p className="mt-1 font-medium">어제 1등은 A점이에요. 저녁 매출이 지난주보다 늘었고, 부정 리뷰 1건은 답글 초안을 올려 두었어요.</p>
-              </div>
-              <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+                을 써 두고,
+              </span>{" "}
+              매일의 보고는{" "}
+              <span className="whitespace-nowrap text-ink">
+                <span className="ic ic-mark" data-hue="cobalt">
+                  <Dot className="bg-(--hd)" />
+                  <span className="num">22:00</span>
+                </span>{" "}
+                정해진 시간에
+              </span>{" "}
+              <span className="text-ink">올립니다.</span>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 매출: 큰 제목(왼쪽) + 짧은 설명(오른쪽), 그 아래 제품 화면 */}
+        <section id="features" data-sec="features" data-tone="white" className="scroll-mt-16">
+          <FeatureArticle f={features[0]} />
+        </section>
+
+        {/* SNS · 마케팅 자동화: 가장 힘을 준 섹션. 올리고 → 답하고 → 먼저 인사한다 */}
+        <section id="sns" data-sec="sns" data-tone="tint" className="scroll-mt-16">
+          <div className={`${wrap} pt-28 pb-8 text-center sm:pt-40 sm:pb-12`}>
+            <h2 className="d1">
+              <Reveal as="span" className="block">
+                올리고, 답하고,
+              </Reveal>
+              <Reveal as="span" className="block" delay={120}>
+                먼저 인사합니다
+              </Reveal>
+            </h2>
+            <Reveal as="p" delay={200} className="mx-auto mt-8 max-w-xl text-body-l text-ink-2 text-pretty">
+              인스타그램 · 스레드 · 네이버 플레이스를 매장마다 매일 돌립니다. 브랜드 이름으로 나가는 글은 승인한 것만 올라갑니다.
+            </Reveal>
+          </div>
+          {sns.map((f) => (
+            <FeatureArticle key={f.id} f={f} />
+          ))}
+          {/* 파일럿에서 나온 숫자 */}
+          <div className={`${wrap} pb-28 sm:pb-40`}>
+            <Reveal>
+              <dl className="grid border-t border-line-strong sm:grid-cols-3">
                 {[
-                  ["06:00", "매출 마감"],
-                  ["07:30", "SNS 결재"],
-                  ["22:00", "업무 마감"],
-                ].map(([time, label]) => (
-                  <div key={time} className="rounded-xl border border-white/10 p-3">
-                    <p className="text-sm font-bold tabular-nums">{time}</p>
-                    <p className="mt-1 text-xs text-slate-400">{label}</p>
+                  ["+114%", "게시물 상호작용"],
+                  ["+54%", "프로필 방문"],
+                  ["80계정", "하루 지역 소통"],
+                ].map(([v, k]) => (
+                  <div key={k} className="border-b border-line py-6 sm:border-b-0 sm:py-8">
+                    <dd className="num text-h3 font-semibold tracking-[-0.02em] sm:text-h1">{v}</dd>
+                    <dt className="mt-1 text-body-m text-ink-2">{k}</dt>
                   </div>
                 ))}
-              </div>
-              <p className="mt-4 text-right text-[11px] text-slate-500">예시 화면</p>
-            </div>
+              </dl>
+              <p className="mt-2 text-caption text-ink-3">파일럿 브랜드의 본사 계정 기준입니다. 광고 없이 운영한 한 달을 그 전달과 비교했습니다.</p>
+            </Reveal>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <SectionHeading
-            eyebrow="WHY"
-            title="매장은 늘고, 본사 일손은 그대로"
-            body="이 빈틈을 더비서가 24시간 메웁니다."
-          />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {problems.map((p) => (
-              <div key={p.title} className="rounded-2xl border border-line p-6">
-                <h3 className="font-bold">{p.title}</h3>
-                <p className="mt-2 text-sm text-muted">{p.body}</p>
-              </div>
-            ))}
+        {/* 발주 자동화: 점주가 메신저로 보낸 발주를 읽어 넣는다 */}
+        <section id="order" data-sec="order" data-tone="white" className="scroll-mt-16">
+          <FeatureArticle f={order} />
+        </section>
+
+        {/* 리뷰 · 루틴 업무 */}
+        <section data-sec="features-2" data-tone="white">
+          {features.slice(1).map((f) => (
+            <FeatureArticle key={f.id} f={f} />
+          ))}
+        </section>
+
+        {/* 음성 비서: 실제로 하는 말이 제목이다 */}
+        <section id="voice" data-sec="voice" data-tone="tint" className="scroll-mt-16">
+          <div className={`${wrap} py-28 text-center sm:py-40`}>
+            <Reveal>
+              <VoiceWave className="mb-8 sm:mb-12" />
+            </Reveal>
+            <Reveal as="h2" delay={80} className="d1 mx-auto max-w-[1000px] text-balance">
+              어제 1등 매장
+              <br />
+              어디야?
+            </Reveal>
+            <Reveal as="p" delay={140} className="mx-auto mt-8 max-w-md text-body-l text-ink-2 text-pretty">
+              브랜드 이름으로 부르면 대답합니다. 본사 PC에서 보던 화면이 휴대폰에서도 그대로입니다.
+            </Reveal>
+            <Reveal delay={200} className="mx-auto mt-16 max-w-[760px] text-left">
+              <VoiceDemo />
+            </Reveal>
           </div>
         </section>
 
-        <section id="features" className="scroll-mt-16 bg-subtle">
-          <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-            <SectionHeading
-              eyebrow="FEATURES"
-              title="보고서를 주는 AI가 아니라, 매출을 올리는 AI"
-              body="본사가 매일 하는 일을 네 가지로 묶어 자동화합니다."
-            />
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              {coreFeatures.map((f) => (
-                <article key={f.title} className="rounded-3xl border border-line bg-surface p-8">
-                  <p className="text-xs font-bold tracking-widest text-brand">{f.tag}</p>
-                  <h3 className="mt-3 text-2xl font-extrabold">{f.title}</h3>
-                  <p className="mt-3 text-muted">{f.body}</p>
-                  <ul className="mt-6 space-y-2 text-sm">
-                    {f.points.map((pt) => (
-                      <li key={pt} className="flex gap-2">
-                        <span className="text-brand">✓</span>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
+        {/* AI 본사 오피스 */}
+        <section id="office" data-sec="office" data-tone="dark" className="scroll-mt-16">
+          <div className={`${wrap} py-28 sm:py-40`}>
+            <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
+              <Reveal as="h2" className="d2">
+                AI 직원
+                <span className="ic ic-hue num" data-hue="purple">24명</span>이 일하고,
+                <br />
+                결재는 사람이 합니다
+              </Reveal>
+              <Reveal as="p" delay={120} className="text-body-l text-ink-2 text-pretty lg:pb-2">
+                7개 팀이 업무를 하고 결과물을 결재함에 올립니다. 승인하기 전에는 완료되지 않습니다.
+              </Reveal>
             </div>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {moreFeatures.map((f) => (
-                <div key={f.title} className="rounded-2xl border border-line bg-surface p-6">
-                  <h3 className="font-bold">{f.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{f.body}</p>
-                </div>
-              ))}
-            </div>
+            <Reveal delay={160} className="mt-12 sm:mt-16">
+              <OfficeDemo />
+            </Reveal>
+            <Reveal as="p" delay={80} className="mt-6 text-body-m text-ink-2 text-pretty sm:mt-8 sm:text-body-l">
+              <span className="font-semibold text-ink">화면 속 가상 오피스는 예시입니다.</span>{" "}
+              원하시면 공간과 팀 구성을 브랜드에 맞게 커스텀해 드립니다.
+            </Reveal>
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <SectionHeading
-            eyebrow="AI ECOSYSTEM"
-            title="데이터가 모이고, AI가 배우고, 브랜드가 자랍니다"
-            body="브랜드마다 이름만 바꿉니다. 같은 엔진에 로고 · 메뉴 · 호출어만 교체해 '우리 브랜드 AI'가 됩니다."
-          />
-          <div className="mt-12 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
-            <div className="grid grid-cols-2 gap-3">
-              {inputs.map((i) => (
-                <div key={i} className="rounded-xl border border-line px-4 py-3 text-sm font-medium">
-                  {i}
-                </div>
+        {/* 화면으로 다 보여 주지 못한 기능들: 이름 · 설명 · 꼬리표가 한 줄씩 */}
+        <section id="more" data-sec="more" data-tone="white" className="scroll-mt-16">
+          <div className={`${wrap} pt-28 sm:pt-40`}>
+            <Reveal as="h2" className="d2">
+              본사가 하는 일은
+              <br />
+              여기서 끝나지 않으니까
+            </Reveal>
+            <ul className="mt-12 border-t border-line-strong sm:mt-16">
+              {more.map((m, k) => (
+                <li key={m.name} className="border-b border-line">
+                  <Reveal delay={(k % 4) * 60} className="grid gap-x-8 gap-y-2 py-6 lg:grid-cols-[220px_minmax(0,1fr)_auto] lg:items-baseline lg:py-8">
+                    <h3 className="flex items-center gap-2 text-title-l font-semibold tracking-[-0.01em]">
+                      {m.name}
+                      {m.stage && (
+                        <span className="rounded-full bg-sunken px-2 py-0.5 text-caption font-medium text-ink-2">{m.stage}</span>
+                      )}
+                    </h3>
+                    <p className="max-w-[560px] text-body-m text-ink-2 text-pretty">{m.body}</p>
+                    <p className="text-label text-ink-3">{m.tags.join(" · ")}</p>
+                  </Reveal>
+                </li>
               ))}
-            </div>
-            <div className="mx-auto flex size-40 flex-col items-center justify-center rounded-full bg-night text-center text-white shadow-xl ring-8 ring-brand/15">
-              <p className="text-xl font-extrabold">AI CORE</p>
-              <p className="mt-1 text-xs text-slate-400">수집 · 분석 · 학습</p>
-            </div>
-            <div className="space-y-3">
-              {outputs.map((o) => (
-                <div key={o.title} className="rounded-xl border border-line px-5 py-4">
-                  <p className="font-bold">{o.title}</p>
-                  <p className="mt-1 text-sm text-muted">{o.body}</p>
-                </div>
-              ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        <section id="pilot" className="scroll-mt-16 bg-night text-white">
-          <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-            <p className="text-sm font-bold tracking-widest text-blue-400">LIVE PILOT</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-              프랜차이즈 본사가 직접 만들고 매일 쓰는 시스템
-            </h2>
-            <p className="mt-4 max-w-2xl text-lg text-slate-300">
-              외식 프랜차이즈 본사 파일럿에서 실제로 운영 중입니다. 대표의 요청을 받아 v12까지 계속 개선했습니다.
-            </p>
-            <dl className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label} className="bg-night p-8">
-                  <dd className="text-4xl font-extrabold tabular-nums">{s.value}</dd>
-                  <dt className="mt-2 font-medium">{s.label}</dt>
-                  <p className="mt-1 text-sm text-slate-400">{s.note}</p>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 text-xs text-slate-500">파일럿 운영 기준 · 2026년 12월 초</p>
-          </div>
-        </section>
-
-        <section id="process" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-24 sm:px-6">
-          <SectionHeading eyebrow="PROCESS" title="이렇게 시작합니다" />
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-line p-6">
-                <p className="text-sm font-bold text-brand tabular-nums">STEP {i + 1}</p>
-                <h3 className="mt-2 text-lg font-bold">{s.title}</h3>
-                <p className="mt-1 text-sm text-muted">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section id="faq" className="scroll-mt-16 bg-subtle">
-          <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-            <SectionHeading eyebrow="FAQ" title="AI는 초안, 결정은 사람" />
-            <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-surface">
-              {faqs.map((f) => (
-                <details key={f.q} className="group p-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
-                    {f.q}
-                    <span className="text-muted transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-muted">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-          <div className="rounded-3xl bg-night px-6 py-16 text-center text-white sm:px-12">
-            <h2 className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
-              우리 브랜드 이름으로 된 AI 비서를 만나 보세요
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-slate-300">
+        {/* 마무리 */}
+        <section data-sec="cta" data-tone="white">
+          <div className={`${wrap} py-32 text-center sm:py-48`}>
+            <Reveal as="h2" className="d1">
+              우리 브랜드 이름의
+              <br />
+              AI 비서
+            </Reveal>
+            <Reveal as="p" delay={140} className="mx-auto mt-8 max-w-md text-body-l text-ink-2 text-pretty">
               브랜드 이름으로 데모를 보여 드리고, 일부 매장부터 파일럿으로 시작합니다.
-            </p>
+            </Reveal>
             {CONTACT_HREF && (
-              <div className="mt-8">
-                <ButtonLink href={CONTACT_HREF}>도입 상담 받기</ButtonLink>
+              <div className="mt-10">
+                <ButtonLink href={CONTACT_HREF} size="lg">
+                  도입 상담 받기
+                </ButtonLink>
               </div>
             )}
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
-          <p className="font-bold text-ink">더비서</p>
-          <p>© 2026 더비서. All rights reserved.</p>
+      <footer data-sec="footer" data-tone="dark" className="border-t border-line">
+        <div className={`${wrap} flex flex-col gap-2 py-8 text-body-xs text-ink-3 sm:flex-row sm:justify-between`}>
+          <p className="font-medium text-ink">더비서</p>
+          <ExampleNote className="sm:text-body-xs" />
+          <p>© 2026 더비서</p>
         </div>
       </footer>
+
     </>
   );
 }

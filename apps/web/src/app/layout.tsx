@@ -1,12 +1,5 @@
-import type { Metadata } from "next";
-import { Noto_Sans_KR } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "더비서 | 프랜차이즈 브랜드의 24시간 AI 비서",
@@ -20,10 +13,22 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#f5f4f1",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${notoSansKr.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    <html lang="ko" className="h-full antialiased">
+      <head>
+        {/* 제품과 같은 글꼴. 한글은 쓰이는 글자만 나눠 받는 dynamic subset */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+      </head>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

@@ -1,33 +1,638 @@
 @import "tailwindcss";
 @source "../../../../packages/ui/src";
+@import "../../../../packages/ui/src/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+/*
+ * 더비서 디자인 토큰
+ * 실제 제품(본사앱)의 색과 모양에서 가져왔다: 회백색 바탕, 흰 카드, 주홍 강조, 검은 알약.
+ * 페이지 자체는 중립색 + 강조색 하나로 조용하게 두고, 색은 제품 화면 안에서만 풍부하게 쓴다.
+ */
+@theme inline {
+  /* 바탕 · 글자 · 선: 섹션의 톤(data-tone)에 따라 값이 바뀐다. 실제 값은 아래 톤 정의에 있다 */
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-app: #f4f4f6; /* 제품 화면 안쪽 바탕 */
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-on-ink: var(--on-ink); /* 잉크색 버튼 위의 글자 */
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* 강조: 제품의 주홍. 글자로 쓸 때는 대비를 위해 -ink */
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  /* 의미색: 제품 화면 안에서만 */
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-star: var(--star);
+
+  /* 인테리어 ERP 화면의 올리브 (업종 확장 섹션 전용) */
+  --color-olive: #4a5a3c;
+  --color-olive-soft: #e9ecdf;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+
+  /*
+   * 글자 단계. 규칙: 정수 px만, 가장 작은 글자는 12px, 줄 높이도 짝수 정수 px.
+   * 화면에서는 text-[..px] 대신 이 이름을 쓴다 (text-caption, text-body-l, text-h3 …).
+   */
+  --text-caption: 12px;
+  --text-caption--line-height: 18px;
+  --text-label: 13px;
+  --text-label--line-height: 20px;
+  --text-body-xs: 14px;
+  --text-body-xs--line-height: 22px;
+  --text-body-s: 15px;
+  --text-body-s--line-height: 24px;
+  --text-body-m: 16px;
+  --text-body-m--line-height: 26px;
+  --text-body-l: 17px;
+  --text-body-l--line-height: 28px;
+  --text-title-s: 18px;
+  --text-title-s--line-height: 26px;
+  --text-title-m: 20px;
+  --text-title-m--line-height: 28px;
+  --text-title-l: 22px;
+  --text-title-l--line-height: 30px;
+  --text-title-xl: 24px;
+  --text-title-xl--line-height: 32px;
+  --text-h6: 28px;
+  --text-h6--line-height: 36px;
+  --text-h5: 32px;
+  --text-h5--line-height: 40px;
+  --text-h4: 36px;
+  --text-h4--line-height: 44px;
+  --text-h3: 40px;
+  --text-h3--line-height: 48px;
+  --text-h2: 44px;
+  --text-h2--line-height: 52px;
+  --text-h1: 56px;
+  --text-h1--line-height: 64px;
+
+  /*
+   * 여백 규칙. margin · padding · gap은 4의 배수(4, 8, 12, 16 …)로 잡는다.
+   * 작은 부품 안에서 4로 안 맞을 때만 2의 배수(2, 6, 10, 14)를 쓴다. 홀수와 소수는 쓰지 않는다.
+   * Tailwind에서는 정수 단계(p-1, gap-3 …)가 4의 배수, .5 단계(py-1.5 …)가 2의 배수다.
+   * 임의 값(mt-[13px])과 em 단위 여백은 쓰지 않는다.
+   */
+
+  /* 모서리: 제품과 같은 값. 안쪽 = 바깥 - 여백 */
+  --radius-card: 22px;
+  --radius-inner: 14px;
+  --radius-window: 28px;
+
+  --shadow-card: 0 1px 2px rgb(17 17 20 / 0.04), 0 8px 24px -12px rgb(17 17 20 / 0.12);
+  --shadow-window: 0 2px 6px rgb(16 24 40 / 0.05), 0 32px 64px -28px rgb(16 24 40 / 0.28);
+
+  /* 움직임: 곡선 하나, 길이 셋 */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-line: #e2e8f0;
-  --color-surface: #ffffff;
-  --color-subtle: #f1f5f9;
-  --color-brand: #2563eb;
-  --color-brand-strong: #1d4ed8;
-  --color-night: #0b1220;
-  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+/*
+ * 색 역할 (semantic)
+ * 화면은 이 이름만 쓴다. 값은 tokens.css의 원색 단계에서 고른다.
+ *   solid 채운 면 · 점   ink 옅은 면 위 글자   soft 옅은 면
+ * 칩 만드는 법: 면 = soft, 글자 = ink, 아이콘 · 점 = solid. 의미가 없으면 회색(sunken + ink).
+ */
+:root {
+  --accent: var(--vermilion-600);
+  --accent-ink-light: var(--vermilion-700);
+  --accent-ink-dark: var(--vermilion-400);
+  --accent-soft: var(--vermilion-100);
+  --good: var(--green-600);
+  --good-ink: var(--green-700);
+  --good-soft: var(--green-100);
+  --bad: var(--red-600);
+  --bad-ink: var(--red-700);
+  --bad-soft: var(--red-100);
+  --info: var(--cobalt-600);
+  --info-ink: var(--cobalt-700);
+  --info-soft: var(--cobalt-100);
+  --warn: var(--yellow-600);
+  --warn-ink: var(--yellow-800);
+  --warn-soft: var(--yellow-100);
+  --star: var(--yellow-400);
+}
+
+/*
+ * 섹션 톤
+ * 페이지 기본은 흰색. 섹션에 data-tone을 주면 그 안의 바탕 · 글자 · 선 색이 함께 바뀐다.
+ *   white  기본          tint  차가운 회백        stone  한 단계 짙은 회백
+ *   peach  주홍을 옅게    olive 올리브를 옅게      dark   블랙
+ * 제품 화면(.mock)은 어느 톤 위에서도 실제 제품의 밝은 색을 유지한다.
+ */
+/* 제품 화면은 실제 제품의 색 그대로 둔다 */
+.mock {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --sunken: #f1f2f4;
+  --ink: #16171b;
+  --ink-soft: #2b2d34;
+  --ink-2: #555963;
+  --ink-3: #70757f;
+  --on-ink: #ffffff;
+  --line: rgb(22 23 27 / 0.08);
+  --line-strong: rgb(22 23 27 / 0.14);
+  --accent-ink: var(--accent-ink-light);
+}
+/* 랜딩의 바탕 · 글자 · 선은 쿨 뉴트럴 단계에서 가져온다 */
+:root,
+[data-tone="white"] {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --sunken: var(--cool-100);
+  --ink: var(--cool-900);
+  --ink-soft: var(--cool-800);
+  --ink-2: var(--cool-600);
+  --ink-3: var(--cool-500);
+  --on-ink: #ffffff;
+  --line: color-mix(in srgb, var(--cool-900) 8%, transparent);
+  --line-strong: color-mix(in srgb, var(--cool-900) 14%, transparent);
+  --accent-ink: var(--accent-ink-light);
+}
+[data-tone="tint"] {
+  --page: var(--cool-100);
+  --sunken: var(--cool-200);
+}
+[data-tone="stone"] {
+  --page: #eceef1;
+  --sunken: #dfe2e6;
+  --ink-3: #686c75;
+}
+[data-tone="peach"] {
+  --page: #fcf1ec;
+  --sunken: #f6e4dc;
+  --ink-3: #6f6a6a;
+}
+[data-tone="olive"] {
+  --page: #eff1e8;
+  --sunken: #e3e7d8;
+  --ink-3: #666b62;
+}
+[data-tone="dark"] {
+  --page: var(--cool-950);
+  --surface: var(--cool-900);
+  --sunken: var(--cool-800);
+  --ink: #ffffff;
+  --ink-soft: #e4e4e6;
+  --ink-2: rgb(255 255 255 / 0.68);
+  --ink-3: rgb(255 255 255 / 0.5);
+  --on-ink: var(--cool-900);
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --accent-ink: var(--accent-ink-dark);
+}
+@layer base {
+  [data-tone] {
+    background: var(--page);
+    color: var(--ink);
+  }
+  .mock {
+    color: var(--ink);
+  }
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  /* 브라우저 확장이 주입하는 글꼴 규칙에 밀리지 않도록 못 박는다 */
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif !important;
+  background: var(--color-page);
+  color: var(--color-ink);
   word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 글자가 한 글자씩 올라오는 답변: 새로 붙은 조각만 살짝 떠오른다 */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise-in { animation: rise-in 0.4s var(--ease-out) both; }
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes think { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.think > i { animation: think 1.2s infinite both; }
+.think > i:nth-child(2) { animation-delay: 0.15s; }
+.think > i:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 아래로 잘리는 화면이 배경색으로 스며드는 페이드. 끝으로 갈수록 천천히 짙어지도록 단계를 나눴다 */
+.fade-bottom {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--page) 6%, transparent) 18%,
+    color-mix(in srgb, var(--page) 20%, transparent) 36%,
+    color-mix(in srgb, var(--page) 42%, transparent) 54%,
+    color-mix(in srgb, var(--page) 68%, transparent) 72%,
+    color-mix(in srgb, var(--page) 90%, transparent) 88%,
+    var(--page) 100%
+  );
+}
+
+/*
+ * 히어로: 제품 화면이 제목 뒤로 묻힌다.
+ * 조절값 세 개 — 높이(--fade-h), 완전히 덮이는 지점(--fade-solid), 끝 농도(--fade-max)
+ */
+.fade-hero {
+  --s: 70%;
+  --m: 100%;
+  display: none;
+  height: 40%;
+}
+/* 모바일: 화면 비율이 아니라 제목 블록에 붙여서, 제목 바로 위에서 완전히 덮인다 */
+.fade-copy {
+  --s: 13rem;
+  --m: 100%;
+  position: absolute;
+  inset: -14rem 0 0;
+  z-index: -1;
+}
+.fade-hero,
+.fade-copy {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--page) calc(var(--m) * 0.08), transparent) calc(var(--s) * 0.17),
+    color-mix(in srgb, var(--page) calc(var(--m) * 0.28), transparent) calc(var(--s) * 0.37),
+    color-mix(in srgb, var(--page) calc(var(--m) * 0.58), transparent) calc(var(--s) * 0.57),
+    color-mix(in srgb, var(--page) calc(var(--m) * 0.84), transparent) calc(var(--s) * 0.73),
+    color-mix(in srgb, var(--page) calc(var(--m) * 0.96), transparent) calc(var(--s) * 0.87),
+    color-mix(in srgb, var(--page) var(--m), transparent) var(--s)
+  );
+}
+@media (min-width: 40rem) {
+  .fade-hero {
+    display: block;
+  }
+  .fade-copy {
+    display: none;
+  }
+}
+
+/*
+ * 기능 태그 시안 (html의 data-tags). 기본은 글자만. 고른 뒤에는 쓰지 않는 쪽을 지운다.
+ *   fill  옅은 면을 깐 둥근 네모      line  가는 테두리의 둥근 네모
+ */
+html[data-tags="fill"] .tags,
+html[data-tags="line"] .tags {
+  gap: 6px;
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+html[data-tags="fill"] .tags li,
+html[data-tags="line"] .tags li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft, var(--ink));
+}
+html[data-tags="fill"] .tags li {
+  background: var(--sunken);
+}
+html[data-tags="line"] .tags li {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/*
+ * 새 시안(/v2): 큰 글자 단계, 문장 속에 들어가는 칩, 등장 모션
+ */
+.d1 {
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+@media (min-width: 40rem) {
+  .d1 { font-size: 72px; line-height: 80px; }
+}
+@media (min-width: 64rem) {
+  .d1 { font-size: 96px; line-height: 104px; }
+}
+@media (min-width: 80rem) {
+  .d1 { font-size: 124px; line-height: 136px; }
+}
+.d2 {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.018em;
+  font-weight: 600;
+  --ic-f: 24px; --ic-h: 32px; --ic-px: 8px; --ic-r: 8px; --ic-g: 6px; --ic-i: 18px; --ic-d: 8px; --ic-m: 4px; --ic-v: -3px;
+}
+@media (min-width: 40rem) {
+  .d2 { font-size: 44px; line-height: 52px; --ic-v: -4px; --ic-f: 32px; --ic-h: 44px; --ic-px: 12px; --ic-r: 12px; --ic-g: 8px; --ic-i: 24px; --ic-d: 10px; }
+}
+@media (min-width: 64rem) {
+  .d2 { font-size: 60px; line-height: 72px; --ic-v: -5px; --ic-f: 44px; --ic-h: 60px; --ic-px: 16px; --ic-r: 16px; --ic-g: 12px; --ic-i: 32px; --ic-d: 14px; --ic-m: 8px; }
+}
+.lead {
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: -0.008em;
+  font-weight: 500;
+  --ic-f: 16px; --ic-h: 24px; --ic-v: -2px; --ic-px: 8px; --ic-r: 6px; --ic-g: 4px; --ic-i: 12px; --ic-d: 6px; --ic-m: 2px; --ic-bh: 10px;
+}
+@media (min-width: 40rem) {
+  .lead { font-size: 24px; line-height: 36px; --ic-v: -2px; --ic-f: 20px; --ic-h: 28px; --ic-r: 8px; --ic-g: 6px; --ic-i: 16px; --ic-d: 8px; --ic-m: 4px; --ic-bh: 12px; }
+}
+@media (min-width: 64rem) {
+  .lead { font-size: 32px; line-height: 48px; --ic-v: -3px; --ic-f: 26px; --ic-h: 40px; --ic-px: 12px; --ic-r: 12px; --ic-g: 8px; --ic-i: 20px; --ic-bh: 16px; }
+}
+/* 문장 속 칩: 글자 크기를 따라 커지고, 줄 높이를 밀지 않는다 */
+.ic {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ic-g, 6px);
+  height: var(--ic-h, 24px);
+  margin: 0 var(--ic-m, 4px);
+  padding: 0 var(--ic-px, 8px);
+  border-radius: var(--ic-r, 8px);
+  background: var(--sunken);
+  color: var(--ink);
+  font-size: var(--ic-f, 16px);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  /* 칩 안에 무엇이 들었든 칩의 가운데를 글자 가운데에 맞춘다 */
+  vertical-align: middle;
+  position: relative;
+  /* 한글은 가운데가 영문 소문자 가운데보다 높아서 글자 크기마다 그만큼 올린다 (맞춤용 값이라 홀수 허용) */
+  top: var(--ic-v, 0px);
+}
+.ic-dot {
+  width: var(--ic-d, 8px);
+  height: var(--ic-d, 8px);
+  border-radius: 9999px;
+}
+.ic-good {
+  background: var(--good-soft);
+  color: var(--good-ink);
+}
+.ic-solid {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+/* 색 입히기: data-hue를 준 요소와 그 안쪽은 한 색의 세 구간을 함께 쓴다.
+   면 = 파스텔 100, 글자 = 딥 700, 점 · 아이콘 = 비비드 500, 채운 면 = 비비드 */
+[data-hue="red"] { --hb: var(--red-100); --hf: var(--red-700); --hd: var(--red-500); --ht: var(--red-50); --hi: var(--red-800); --hv: var(--red-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--red-500) 22%, transparent); --hfd: var(--red-300); --ha: var(--red-600); --hai: var(--red-700); --had: var(--red-400); }
+[data-hue="vermilion"] { --hb: var(--vermilion-100); --hf: var(--vermilion-700); --hd: var(--vermilion-500); --ht: var(--vermilion-50); --hi: var(--vermilion-800); --hv: var(--vermilion-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--vermilion-500) 22%, transparent); --hfd: var(--vermilion-300); --ha: var(--vermilion-600); --hai: var(--vermilion-700); --had: var(--vermilion-400); }
+[data-hue="orange"] { --hb: var(--orange-100); --hf: var(--orange-700); --hd: var(--orange-500); --ht: var(--orange-50); --hi: var(--orange-800); --hv: var(--orange-500); --hvf: var(--orange-900); --hbd: color-mix(in srgb, var(--orange-500) 22%, transparent); --hfd: var(--orange-300); --ha: var(--orange-600); --hai: var(--orange-700); --had: var(--orange-400); }
+[data-hue="yellow"] { --hb: var(--yellow-100); --hf: var(--yellow-800); --hd: var(--yellow-500); --ht: var(--yellow-50); --hi: var(--yellow-800); --hv: var(--yellow-500); --hvf: var(--yellow-900); --hbd: color-mix(in srgb, var(--yellow-500) 22%, transparent); --hfd: var(--yellow-300); --ha: var(--yellow-600); --hai: var(--yellow-800); --had: var(--yellow-400); }
+[data-hue="lime"] { --hb: var(--lime-100); --hf: var(--lime-800); --hd: var(--lime-500); --ht: var(--lime-50); --hi: var(--lime-800); --hv: var(--lime-500); --hvf: var(--lime-900); --hbd: color-mix(in srgb, var(--lime-500) 22%, transparent); --hfd: var(--lime-300); --ha: var(--lime-600); --hai: var(--lime-800); --had: var(--lime-400); }
+[data-hue="green"] { --hb: var(--green-100); --hf: var(--green-700); --hd: var(--green-500); --ht: var(--green-50); --hi: var(--green-800); --hv: var(--green-500); --hvf: var(--green-900); --hbd: color-mix(in srgb, var(--green-500) 22%, transparent); --hfd: var(--green-300); --ha: var(--green-600); --hai: var(--green-700); --had: var(--green-400); }
+[data-hue="teal"] { --hb: var(--teal-100); --hf: var(--teal-700); --hd: var(--teal-500); --ht: var(--teal-50); --hi: var(--teal-800); --hv: var(--teal-500); --hvf: var(--teal-900); --hbd: color-mix(in srgb, var(--teal-500) 22%, transparent); --hfd: var(--teal-300); --ha: var(--teal-600); --hai: var(--teal-700); --had: var(--teal-400); }
+[data-hue="sky"] { --hb: var(--sky-100); --hf: var(--sky-700); --hd: var(--sky-500); --ht: var(--sky-50); --hi: var(--sky-800); --hv: var(--sky-500); --hvf: var(--sky-900); --hbd: color-mix(in srgb, var(--sky-500) 22%, transparent); --hfd: var(--sky-300); --ha: var(--sky-600); --hai: var(--sky-700); --had: var(--sky-400); }
+[data-hue="cobalt"] { --hb: var(--cobalt-100); --hf: var(--cobalt-700); --hd: var(--cobalt-500); --ht: var(--cobalt-50); --hi: var(--cobalt-800); --hv: var(--cobalt-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--cobalt-500) 22%, transparent); --hfd: var(--cobalt-300); --ha: var(--cobalt-600); --hai: var(--cobalt-700); --had: var(--cobalt-400); }
+[data-hue="violet"] { --hb: var(--violet-100); --hf: var(--violet-700); --hd: var(--violet-500); --ht: var(--violet-50); --hi: var(--violet-800); --hv: var(--violet-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--violet-500) 22%, transparent); --hfd: var(--violet-300); --ha: var(--violet-600); --hai: var(--violet-700); --had: var(--violet-400); }
+[data-hue="purple"] { --hb: var(--purple-100); --hf: var(--purple-700); --hd: var(--purple-500); --ht: var(--purple-50); --hi: var(--purple-800); --hv: var(--purple-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--purple-500) 22%, transparent); --hfd: var(--purple-300); --ha: var(--purple-600); --hai: var(--purple-700); --had: var(--purple-400); }
+[data-hue="pink"] { --hb: var(--pink-100); --hf: var(--pink-700); --hd: var(--pink-500); --ht: var(--pink-50); --hi: var(--pink-800); --hv: var(--pink-600); --hvf: #ffffff; --hbd: color-mix(in srgb, var(--pink-500) 22%, transparent); --hfd: var(--pink-300); --ha: var(--pink-600); --hai: var(--pink-700); --had: var(--pink-400); }
+.ic-hue {
+  background: var(--hb);
+  color: var(--hf);
+}
+.ic-hue .ic-bars i {
+  background: var(--hd);
+}
+.ic-hue svg {
+  color: var(--hd);
+  fill: var(--hd);
+}
+/* 뉴트럴 칩에 아이콘 · 점만 색을 준다 */
+.ic-mark .ic-bars i {
+  background: var(--hd);
+}
+.ic-mark svg {
+  color: var(--hd);
+  fill: var(--hd);
+}
+/* 이 영역의 제품 화면 강조색을 기능 색에 맞춘다 */
+.hue-accent {
+  --accent: var(--ha);
+  --accent-ink-light: var(--hai);
+  --accent-ink-dark: var(--had);
+  --accent-soft: var(--hb);
+}
+.ic-vivid {
+  background: var(--hv);
+  color: var(--hvf);
+}
+[data-tone="dark"] .ic-hue {
+  background: var(--hbd);
+  color: var(--hfd);
+}
+.ic .star {
+  fill: var(--star);
+  color: var(--star);
+}
+.ic svg {
+  width: var(--ic-i, 16px);
+  height: var(--ic-i, 16px);
+}
+/* 선으로 그린 아이콘(화살표 · 핀)은 속을 채우지 않는다. 채우면 모양이 뭉개진다 */
+.ic svg.line {
+  fill: none;
+}
+.ic-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: var(--ic-bh, 12px);
+}
+.ic-bars i {
+  width: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform-origin: bottom;
+}
+/* 휴대폰 속 음성 표시 막대. 크기는 voice-demo가 말소리처럼 바꾸고, 여기서는 그 사이를 짧게 잇는다 */
+.voice-bar {
+  transform: scaleY(0.2);
+  transition: transform 0.12s ease-out;
+}
+
+/* 말소리 파동: 위아래로 번지는 가는 막대. 양옆은 흐려진다 */
+.voice-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  height: 160px;
+  margin-inline: auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+}
+.voice-wave i {
+  flex: none;
+  width: 4px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--accent) 45%, transparent) 30%,
+    var(--accent) 50%,
+    color-mix(in oklab, var(--accent) 45%, transparent) 70%,
+    transparent
+  );
+  transform: scaleY(0.45);
+  transition: transform 0.16s ease-out;
+}
+.rv {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.rv[data-in] {
+  opacity: 1;
+  transform: none;
+}
+.rv .ic-bars i {
+  transform: scaleY(0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0ms) + 500ms + var(--i, 0) * 60ms);
+}
+.rv[data-in] .ic-bars i {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .rv .ic-bars i {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 뼈대(스켈레톤): 내용이 채워지기 전 자리를 잡아 두는 회색 면. 빛이 한 번씩 지나간다 */
+@keyframes skel {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.skel {
+  background-color: var(--sunken);
+  background-image: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.85) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: skel 1.3s linear infinite;
+}
+
+/* 댓글 흐름: 위로 밀려 나가는 댓글이 머리줄 아래에서 스며들어 사라진다 */
+.reply-stream {
+  mask-image: linear-gradient(to bottom, transparent, #000 56px);
+}
+
+/* 지역 소통 지도: 방금 인사한 계정에서 고리가 번진다 */
+@keyframes local-ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(5); opacity: 0; }
+}
+.local-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: local-ping 1s var(--ease-out) both;
+}
+
+/* 자리를 transform으로 잡는 줄이 새로 생길 때: 자리는 건드리지 않고 투명도만 올린다 */
+@keyframes fade-in { from { opacity: 0; } }
+.fade-in { animation: fade-in 0.5s var(--ease-out); }
+
+/* 발주 읽기: 글 속 품목 · 수량을 형광펜처럼 왼쪽부터 칠한다 */
+.read-mark {
+  margin: 0 -2px;
+  padding: 2px;
+  border-radius: 4px;
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left / 0% 100%;
+  transition: background-size 0.35s var(--ease-out), color 0.35s;
+}
+.read-mark.is-read {
+  background-size: 100% 100%;
+  color: var(--accent-ink);
+}
+@keyframes scan-line { from { transform: translateY(-100%); } to { transform: none; } }
+.scan-line {
+  position: absolute;
+  inset: 0;
+  border-bottom: 2px solid var(--accent);
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--accent) 18%, transparent)) no-repeat bottom / 100% 120px;
+  pointer-events: none;
+  animation: scan-line linear both;
+}
+
+/*
+ * /spec 은 랜딩과 별개인 내부 문서다. 랜딩 토큰이 바뀌어도 원래 색과 글꼴을 유지한다.
+ */
+@theme inline {
+  --color-muted: #475569;
+  --color-subtle: #f1f5f9;
+  --color-brand: #2563eb;
+  --color-brand-strong: #1d4ed8;
+  --color-night: #0b1220;
+}
+.spec-root {
+  --ink: #0f172a;
+  --line: #e2e8f0;
+  --surface: #ffffff;
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  color: #0f172a;
+  background: #ffffff;
+  font-family: var(--font-noto-sans-kr), system-ui, sans-serif;
 }
 
 /* /spec 명세 본문 (content/spec/*.md 를 렌더링한 HTML) */
