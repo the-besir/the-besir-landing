@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { VoiceWave } from "@/components/voice-wave";
 import type { CSSProperties, ReactNode } from "react";
 import { ButtonLink } from "@the-besir/ui/button";
@@ -452,7 +453,12 @@ export default function V2() {
         <div className={`${wrap} flex flex-col gap-2 py-8 text-body-xs text-ink-3 sm:flex-row sm:justify-between`}>
           <p className="font-medium text-ink">더비서</p>
           <ExampleNote className="sm:text-body-xs" />
-          <p>© 2026 더비서</p>
+          <p>
+            <Link href="/privacy" className="underline">
+              개인정보처리방침
+            </Link>{" "}
+            · © 2026 더비서
+          </p>
         </div>
       </footer>
 
