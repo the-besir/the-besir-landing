@@ -24,3 +24,22 @@ export const specBrands: SpecBrand[] = [
 export function findSpecBrand(slug: string) {
   return specBrands.find((brand) => brand.slug === slug);
 }
+
+// 브랜드와 상관없는 운영 가이드. 본문은 content/spec/<slug>.md
+export type SpecGuide = {
+  slug: string;
+  name: string;
+  tagline: string;
+};
+
+export const specGuides: SpecGuide[] = [
+  {
+    slug: "instagram-threads",
+    name: "인스타 · 스레드 설정",
+    tagline: "Meta 공식 API 연동",
+  },
+];
+
+export function findSpecGuide(slug: string) {
+  return specGuides.find((guide) => guide.slug === slug);
+}

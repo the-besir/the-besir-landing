@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { SpecBrand } from "./brands";
+import type { SpecBrand, SpecGuide } from "./brands";
 import type { SpecTocItem } from "./load-spec";
 
 type Props = {
   brands: SpecBrand[];
+  guides: SpecGuide[];
   activeSlug: string;
   toc: SpecTocItem[];
 };
@@ -37,10 +38,35 @@ function useActiveHeading(ids: string[]) {
   return active;
 }
 
-export function SpecSidebar({ brands, activeSlug, toc }: Props) {
+export function SpecSidebar({ brands, guides, activeSlug, toc }: Props) {
   const [ids] = useState(() => toc.map((item) => item.id));
   const activeId = useActiveHeading(ids);
   const [open, setOpen] = useState(false);
+
+  const tocList =
+    toc.length > 0 ? (
+      <ol className="mt-1 mb-3 ml-[1.9rem] border-l border-line">
+        {toc.map((item) => {
+          const current = item.id === activeId;
+          return (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={current ? "location" : undefined}
+                className={`-ml-px block border-l-2 py-1.5 pr-2 pl-4 text-[13px] leading-snug transition-colors ${
+                  current
+                    ? "border-brand font-semibold text-brand"
+                    : "border-transparent text-muted hover:text-ink"
+                }`}
+              >
+                {item.text}
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    ) : null;
 
   return (
     <>
@@ -62,7 +88,7 @@ export function SpecSidebar({ brands, activeSlug, toc }: Props) {
 
       <nav
         id="spec-nav"
-        aria-label="브랜드와 목차"
+        aria-label="브랜드 · 가이드와 목차"
         className={`${open ? "block" : "hidden"} border-b border-line bg-subtle md:sticky md:top-0 md:block md:h-screen md:w-72 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0`}
       >
         <div className="hidden px-5 pt-6 pb-4 md:block">
@@ -100,33 +126,38 @@ export function SpecSidebar({ brands, activeSlug, toc }: Props) {
                   </span>
                 </Link>
 
-                {isActive && toc.length > 0 && (
-                  <ol className="mt-1 mb-3 ml-[1.9rem] border-l border-line">
-                    {toc.map((item) => {
-                      const current = item.id === activeId;
-                      return (
-                        <li key={item.id}>
-                          <a
-                            href={`#${item.id}`}
-                            onClick={() => setOpen(false)}
-                            aria-current={current ? "location" : undefined}
-                            className={`-ml-px block border-l-2 py-1.5 pr-2 pl-4 text-[13px] leading-snug transition-colors ${
-                              current
-                                ? "border-brand font-semibold text-brand"
-                                : "border-transparent text-muted hover:text-ink"
-                            }`}
-                          >
-                            {item.text}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
+                {isActive && tocList}
               </li>
             );
           })}
         </ul>
+
+        {guides.length > 0 && (
+          <>
+            <p className="px-5 pt-3 pb-1 text-xs font-semibold text-muted">운영 가이드</p>
+            <ul className="space-y-1 px-3 pb-6">
+              {guides.map((guide) => {
+                const isActive = guide.slug === activeSlug;
+                return (
+                  <li key={guide.slug}>
+                    <Link
+                      href={`/spec/${guide.slug}`}
+                      aria-current={isActive ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={`block rounded-lg px-3 py-2 transition-colors ${
+                        isActive ? "bg-white shadow-sm ring-1 ring-line" : "hover:bg-white/70"
+                      }`}
+                    >
+                      <span className="block truncate text-sm font-bold text-ink">{guide.name}</span>
+                      <span className="block truncate text-xs text-muted">{guide.tagline}</span>
+                    </Link>
+                    {isActive && tocList}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
       </nav>
     </>
   );
