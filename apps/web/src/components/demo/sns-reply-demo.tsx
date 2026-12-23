@@ -1,10 +1,10 @@
 "use client";
 
-import { Flag, Heart } from "lucide-react";
+import { IconFlag, IconHeart } from "@tabler/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StatusChip } from "@the-besir/ui/status-chip";
 import { Dish } from "./dish";
-import { BRAND, Panel } from "./parts";
+import { BRAND } from "./parts";
+import { Block, Tag } from "./product";
 import { useInView, useRoll } from "./use-scene";
 
 /*
@@ -74,7 +74,7 @@ function Row({ c, instant, onDone }: { c: Comment; instant: boolean; onDone: (c:
               </p>
               <p className="text-body-xs">{c.text}</p>
             </div>
-            <Heart
+            <IconHeart
               size={16}
               strokeWidth={1.8}
               className={`mt-1 shrink-0 transition-[color,fill,transform] duration-300 ${
@@ -115,7 +115,7 @@ function Row({ c, instant, onDone }: { c: Comment; instant: boolean; onDone: (c:
                 </div>
               ) : (
                 <div className="mt-2 ml-11 flex items-center gap-2 rounded-[16px] rounded-tl-[4px] bg-sunken p-3 text-ink-2">
-                  <Flag size={14} strokeWidth={2} className="shrink-0 text-warn" />
+                  <IconFlag size={14} strokeWidth={2} className="shrink-0 text-warn" />
                   <p className="relative text-caption font-medium">
                     <span className={`transition-opacity duration-300 ${phase === 2 ? "opacity-100" : "opacity-0"}`}>
                       답하지 않고 담당자에게 보고했어요
@@ -168,10 +168,10 @@ export function SnsReplyDemo() {
       ref={ref}
       role="img"
       aria-label="게시물에 댓글이 달리면 AI가 답글을 달고, 불만이나 사실 확인이 필요한 질문은 답하지 않고 담당자에게 보고하는 화면"
-      className="mock rounded-(--radius-window) bg-app p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
+      className="mock nx rounded-(--radius-window) bg-surface p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
     >
       <div aria-hidden className="grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:gap-4">
-        <Panel className="flex h-[520px] flex-col overflow-hidden">
+        <Block className="flex h-[520px] flex-col overflow-hidden">
           <div className="flex items-center gap-3 border-b border-line p-4">
             <span className="size-10 shrink-0 overflow-hidden rounded-[10px]">
               <Dish v={0} small />
@@ -180,7 +180,7 @@ export function SnsReplyDemo() {
               <p className="truncate text-body-xs font-semibold">성수점 · 점심 특선 게시물</p>
               <p className="text-caption text-ink-3">인스타그램 · 스레드 댓글</p>
             </div>
-            <StatusChip status="live">{full ? "오늘 마감" : "실시간"}</StatusChip>
+            <Tag tone="good">{full ? "오늘 마감" : "실시간"}</Tag>
           </div>
           {/* 새 댓글이 아래에 붙고 오래된 것은 위로 밀려 나간다 */}
           <div className="reply-stream flex min-h-0 flex-1 flex-col justify-end overflow-hidden px-4 pb-5">
@@ -188,10 +188,10 @@ export function SnsReplyDemo() {
               <Row key={r.key} c={feed[r.i]} instant={r.instant} onDone={onDone} />
             ))}
           </div>
-        </Panel>
+        </Block>
 
         <div className="grid grid-rows-[auto_1fr] gap-3 sm:gap-4">
-          <Panel className="p-5">
+          <Block className="p-5">
             <p className="text-caption text-ink-3">오늘 단 답글</p>
             <p className="mt-1 text-h5 font-semibold tracking-[-0.02em]">
               {Math.round(shown)}
@@ -209,12 +209,12 @@ export function SnsReplyDemo() {
               ))}
             </div>
             <p className="mt-3 text-caption text-ink-3">하루 30개를 넘기지 않아요</p>
-          </Panel>
+          </Block>
 
-          <Panel className="flex flex-col p-5">
+          <Block className="flex flex-col p-5">
             <div className="flex items-center justify-between">
               <p className="text-body-xs font-semibold">사람에게 보고</p>
-              <StatusChip status="alert" />
+              <Tag tone="bad">확인 필요</Tag>
             </div>
             <ul className="relative mt-3 h-36">
               {reports.map((r, k) => (
@@ -223,7 +223,7 @@ export function SnsReplyDemo() {
                   className="fade-in absolute inset-x-0 top-0 flex h-12 items-center gap-2.5 border-t border-line transition-transform duration-500"
                   style={{ transform: `translateY(${k * 48}px)` }}
                 >
-                  <Flag size={14} strokeWidth={2} className="shrink-0 text-warn" />
+                  <IconFlag size={14} strokeWidth={2} className="shrink-0 text-warn" />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-label font-medium">{r.why}</span>
                     <span className="block text-caption text-ink-3">{r.who}</span>
@@ -232,7 +232,7 @@ export function SnsReplyDemo() {
               ))}
             </ul>
             <p className="mt-auto text-caption text-ink-3">불만과 사실 확인이 필요한 질문은 답하지 않아요</p>
-          </Panel>
+          </Block>
         </div>
       </div>
     </div>

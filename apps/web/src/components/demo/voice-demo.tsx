@@ -1,6 +1,8 @@
 "use client";
 
-import { ChartLine, FileText, LayoutGrid, Megaphone, Mic, MoreHorizontal, Star, Trophy, Truck, Utensils } from "lucide-react";
+import {
+  IconChartLine, IconDots, IconFileText, IconLayoutGrid, IconMicrophone, IconSpeakerphone, IconStar, IconToolsKitchen2, IconTrophy, IconTruck,
+} from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
 import { BRAND, Phone } from "./parts";
 import { useScene, useTyped } from "./use-scene";
@@ -9,20 +11,20 @@ import { useScene, useTyped } from "./use-scene";
 const qa = [
   { q: "오늘 발주 안 한 매장 어디야?", a: "망원점, 수원역점 두 곳이 아직이에요. 마감까지 29분 남았어요.", act: "확인 전화 맡기기" },
   { q: "어제 리뷰 몇 개 달렸어?", a: "새 리뷰 8건이고 모두 별점 5점이에요. 답글 초안도 올려 두었어요.", act: "답글 초안 보기" },
-  { q: "오늘 브리핑 해줘", a: "어제 7개 매장 매출은 366만 원, 1등은 성수점이에요. 이어서 들려드릴게요.", act: "브리핑 듣기" },
+  { q: "오늘 브리핑 해줘", a: "어제 7개 매장 매출은 496만 원, 1등은 성수점이에요. 이어서 들려드릴게요.", act: "브리핑 듣기" },
 ];
 const PHASE = [1500, 2400, 4600, 700]; // 듣기 · 받아쓰기 · 대답 · 닫힘
 const SCENE = qa.flatMap(() => PHASE);
 
 const shortcuts = [
-  ["일매출", ChartLine],
-  ["매출 순위", Trophy],
-  ["메뉴 판매", Utensils],
-  ["물류 발주", Truck],
-  ["리뷰", Star],
-  ["마케팅", Megaphone],
-  ["계약서", FileText],
-  ["더보기", MoreHorizontal],
+  ["일매출", IconChartLine],
+  ["매출 순위", IconTrophy],
+  ["메뉴 판매", IconToolsKitchen2],
+  ["물류 발주", IconTruck],
+  ["리뷰", IconStar],
+  ["마케팅", IconSpeakerphone],
+  ["계약서", IconFileText],
+  ["더보기", IconDots],
 ] as const;
 
 /*
@@ -88,7 +90,7 @@ export function VoiceDemo() {
           <div className="mt-3 flex h-11 items-center justify-between rounded-[16px] bg-surface pr-1.5 pl-4 ring-[1.5px] ring-accent">
             <span className="text-label text-ink-3">{BRAND.call}, 하고 물어보세요</span>
             <span className="grid size-8 place-items-center rounded-[10px] bg-accent text-white">
-              <Mic size={15} />
+              <IconMicrophone size={15} />
             </span>
           </div>
           <div className="mt-3 grid grid-cols-4 gap-y-3 rounded-(--radius-card) bg-surface p-3 shadow-(--shadow-card)">
@@ -104,20 +106,20 @@ export function VoiceDemo() {
           <div className="mt-3 rounded-(--radius-card) bg-surface p-4 shadow-(--shadow-card)">
             <p className="text-caption text-ink-3">12월 매출 (1~17일)</p>
             <p className="num mt-0.5 text-title-xl font-semibold tracking-tight">
-              6,783<span className="text-body-xs">만 원</span>
+              8,027<span className="text-body-xs">만 원</span>
             </p>
           </div>
         </div>
 
         {/* 아래 탭: 가운데가 호출 버튼 */}
         <div aria-hidden className="absolute inset-x-3 bottom-5 z-10 flex h-14 items-center justify-around rounded-full bg-surface shadow-(--shadow-card)">
-          <LayoutGrid size={18} className="text-ink" />
-          <ChartLine size={18} className="text-ink-3" />
+          <IconLayoutGrid size={18} className="text-ink" />
+          <IconChartLine size={18} className="text-ink-3" />
           <span className="grid size-11 place-items-center rounded-full bg-accent text-white">
-            <Mic size={18} />
+            <IconMicrophone size={18} />
           </span>
-          <Truck size={18} className="text-ink-3" />
-          <MoreHorizontal size={18} className="text-ink-3" />
+          <IconTruck size={18} className="text-ink-3" />
+          <IconDots size={18} className="text-ink-3" />
         </div>
 
         {/* 듣기 시트: 부르면 아래에서 올라오고, 대답이 끝나면 내려간다 */}

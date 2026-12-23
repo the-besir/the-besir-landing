@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, Grid3x3, Menu, SquarePlay, UserSquare } from "lucide-react";
+import { IconCheck, IconLayoutGrid, IconMenu2, IconMovie, IconUserSquare } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
-import { StatusChip } from "@the-besir/ui/status-chip";
 import { Dish } from "./dish";
-import { BRAND, Cursor, Panel, Phone } from "./parts";
+import { BRAND, Cursor, Phone } from "./parts";
+import { Block, Tag } from "./product";
 import { useLoop, useRoll } from "./use-scene";
 
 /*
@@ -130,16 +130,16 @@ export function SnsPostDemo() {
       className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16"
     >
       {/* 초안을 쓰는 본사 화면 */}
-      <div aria-hidden className="mock rounded-(--radius-window) bg-app p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4">
-        <Panel className="p-4 sm:p-5">
+      <div aria-hidden className="mock nx rounded-(--radius-window) bg-surface p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4">
+        <Block className="p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-body-s font-semibold">게시물 초안</p>
               <p className="mt-0.5 truncate text-caption text-ink-3">성수점 · {draft.title}</p>
             </div>
-            <StatusChip status={sent ? "posted" : "draft"}>
+            <Tag tone={sent ? "good" : "mute"}>
               {sent ? "게시됨" : step === 0 ? "쓰는 중" : "AI 초안"}
-            </StatusChip>
+            </Tag>
           </div>
 
           <div className="mt-4 grid grid-cols-[112px_minmax(0,1fr)] gap-4 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] sm:gap-5">
@@ -161,7 +161,7 @@ export function SnsPostDemo() {
               >
                 <p className="flex flex-col items-center gap-1.5 text-center text-caption font-medium text-ink-2 sm:flex-row sm:text-label">
                   <span className="grid size-4 place-items-center rounded-full bg-good text-white">
-                    <Check size={10} strokeWidth={3.2} />
+                    <IconCheck size={10} strokeWidth={3.2} />
                   </span>
                   계정에 올라갔어요
                 </p>
@@ -234,7 +234,7 @@ export function SnsPostDemo() {
                     }`}
                     style={{ transitionDelay: sent ? `${FLY_MS - 260 + k * 150}ms` : "0ms" }}
                   >
-                    <Check
+                    <IconCheck
                       size={10}
                       strokeWidth={3.2}
                       className={`transition-opacity duration-200 ${sent ? "opacity-100" : "opacity-0"}`}
@@ -246,11 +246,11 @@ export function SnsPostDemo() {
               ))}
             </ul>
             <div className="relative ml-auto flex gap-2">
-              <span className="grid h-9 place-items-center rounded-full px-4 text-label font-medium text-ink-2 ring-1 ring-line-strong">
+              <span className="nx-btn bg-surface shadow-[0_2px_10px_2px_rgb(18_22_28/0.04)]">
                 다시 쓰기
               </span>
               <span
-                className={`grid h-9 min-w-28 place-items-center rounded-full px-4 text-label font-medium transition-[background-color,color,transform] duration-200 ${
+                className={`nx-btn min-w-28 transition-[background-color,color,transform] duration-200 ${
                   step === 3 ? "scale-[0.96]" : ""
                 } ${sent ? "bg-good/12 text-good-ink" : step >= 2 ? "bg-ink text-white" : "bg-ink/10 text-ink-3"}`}
               >
@@ -259,7 +259,7 @@ export function SnsPostDemo() {
               <Cursor show={step === 2 || step === 3} press={step === 3} />
             </div>
           </div>
-        </Panel>
+        </Block>
       </div>
 
       {/* 매장 계정: 올린 게시물이 첫 칸에 들어오고 나머지는 한 칸씩 밀린다 */}
@@ -268,7 +268,7 @@ export function SnsPostDemo() {
           <div className="pt-11">
             <div className="flex h-11 items-center justify-between px-4">
               <p className="text-body-s font-semibold tracking-tight">morak.seongsu</p>
-              <Menu size={20} strokeWidth={1.8} />
+              <IconMenu2 size={20} strokeWidth={1.8} />
             </div>
             <div className="flex items-center gap-5 px-4 pt-1">
               <span className="grid size-16 shrink-0 place-items-center rounded-full bg-ink text-title-m font-semibold text-white ring-2 ring-accent ring-offset-2 ring-offset-app">
@@ -291,13 +291,13 @@ export function SnsPostDemo() {
             <p className="px-4 text-label text-ink-2">매일 11:00 ~ 21:30 · 연무장길</p>
             <div className="mt-3 grid grid-cols-3 border-b border-line text-ink-3">
               <span className="grid h-10 place-items-center border-b-2 border-ink text-ink">
-                <Grid3x3 size={20} strokeWidth={1.8} />
+                <IconLayoutGrid size={20} strokeWidth={1.8} />
               </span>
               <span className="grid h-10 place-items-center">
-                <SquarePlay size={20} strokeWidth={1.8} />
+                <IconMovie size={20} strokeWidth={1.8} />
               </span>
               <span className="grid h-10 place-items-center">
-                <UserSquare size={20} strokeWidth={1.8} />
+                <IconUserSquare size={20} strokeWidth={1.8} />
               </span>
             </div>
             <div ref={gridRef} className="relative h-96">

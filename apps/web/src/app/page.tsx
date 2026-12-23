@@ -1,12 +1,12 @@
-import Link from "next/link";
 import { VoiceWave } from "@/components/voice-wave";
 import type { CSSProperties, ReactNode } from "react";
 import { ButtonLink } from "@the-besir/ui/button";
-import { Check, CornerDownRight, MapPin, MessageCircle, Send, Star } from "lucide-react";
+import { IconCheck, IconCornerDownRight, IconMapPin, IconMessageCircle, IconMotorbike, IconSend, IconStar } from "@tabler/icons-react";
+import { DeliveryDemo } from "@/components/demo/delivery-demo";
 import { HeroDemo } from "@/components/demo/hero-demo";
 import { OfficeDemo } from "@/components/demo/office-demo";
 import { OrderDemo } from "@/components/demo/order-demo";
-import { ExampleNote } from "@/components/demo/parts";
+import { RadiusText } from "@/components/demo/radius";
 import { ReviewDemo } from "@/components/demo/review-demo";
 import { RoutineDemo } from "@/components/demo/routine-demo";
 import { SalesDemo } from "@/components/demo/sales-demo";
@@ -14,6 +14,7 @@ import { SnsLocalDemo } from "@/components/demo/sns-local-demo";
 import { SnsPostDemo } from "@/components/demo/sns-post-demo";
 import { SnsReplyDemo } from "@/components/demo/sns-reply-demo";
 import { VoiceDemo } from "@/components/demo/voice-demo";
+import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
 import { SiteHeader } from "@/components/site-header";
 
@@ -23,6 +24,7 @@ const NAV = [
   ["#features", "기능"],
   ["#sns", "SNS 자동화"],
   ["#order", "발주 자동화"],
+  ["#delivery", "배달앱"],
   ["#voice", "음성 비서"],
   ["#office", "AI 오피스"],
 ] as const;
@@ -77,14 +79,32 @@ const features: Feature[] = [
         쌓이는 리뷰에
         <br />
         <span className="ic ic-hue">
-          <Star aria-hidden />5
+          <IconStar aria-hidden />5
         </span>{" "}
         사람처럼 답합니다
       </>
     ),
-    body: "전 매장 리뷰를 모아 부정 리뷰를 먼저 알리고, 답글 초안은 승인하면 등록합니다.",
+    body: "전 매장 리뷰를 모아 부정 리뷰를 먼저 알립니다. 답글은 평소 내 말투로 써 두고, 승인하면 등록합니다.",
     also: ["긍정 · 부정 분류", "부정 리뷰 먼저 알림"],
     demo: <ReviewDemo />,
+  },
+  {
+    id: "delivery",
+    hue: "sky",
+    title: (
+      <>
+        <span className="ic ic-hue ml-0!">
+          <IconMotorbike aria-hidden className="line" strokeWidth={2.4} />
+          배달앱
+        </span>{" "}
+        네 곳의
+        <br />
+        매출과 리뷰를 한곳에
+      </>
+    ),
+    body: "배민 · 쿠팡이츠 · 요기요 · 땡겨요의 배달 매출을 모아 보여 줍니다. 리뷰 답글도 평소 내 말투로 쓰고, 승인하면 등록합니다.",
+    also: ["배달 매출 집계", "리뷰 답글 자동화"],
+    demo: <DeliveryDemo />,
   },
   {
     id: "routine",
@@ -116,7 +136,7 @@ const sns: Feature[] = [
         초안은 AI가 쓰고
         <br />
         <span className="ic ic-vivid">
-          <Check aria-hidden strokeWidth={2.6} />
+          <IconCheck aria-hidden strokeWidth={2.6} />
           승인
         </span>{" "}
         한 것만 올립니다
@@ -134,14 +154,14 @@ const sns: Feature[] = [
         댓글이 달리면
         <br />
         <span className="ic ic-hue">
-          <CornerDownRight aria-hidden className="line" strokeWidth={2.6} />
+          <IconCornerDownRight aria-hidden className="line" strokeWidth={2.6} />
           답글
         </span>
         도 달립니다
       </>
     ),
-    body: "인스타그램 · 스레드 댓글에 하루 30개까지 사람처럼 답합니다. 불만과 사실 확인이 필요한 질문은 답하지 않고 담당자에게 넘깁니다.",
-    also: ["하루 최대 30개", "어려운 질문은 사람에게"],
+    body: "AI 말투가 아니라 평소 내 말투 그대로, 사람처럼 답글을 답니다. 불만과 사실 확인이 필요한 질문은 답하지 않고 담당자에게 넘깁니다.",
+    also: ["평소 내 말투로", "하루 최대 30개", "어려운 질문은 사람에게"],
     demo: <SnsReplyDemo />,
   },
   {
@@ -151,15 +171,15 @@ const sns: Feature[] = [
       <>
         매장 주변{" "}
         <span className="ic ic-hue num">
-          <MapPin aria-hidden className="line" strokeWidth={2.4} />
-          30km
+          <IconMapPin aria-hidden className="line" strokeWidth={2.4} />
+          <RadiusText />
         </span>
         <br />
         이웃에게 먼저 인사합니다
       </>
     ),
-    body: "매장 가까이 사는 주민과 가게 계정을 찾아 팔로우 · 좋아요 · 댓글로 먼저 다가갑니다. 광고비 없이 동네에 이름을 알립니다.",
-    also: ["인스타그램 40계정", "스레드 40계정", "채널별 성과 분석"],
+    body: "반경을 고르면 그 안의 주민과 가게 계정을 찾아 팔로우하고, 댓글과 답글로 먼저 다가갑니다. AI 말투가 아니라 평소 내 말투로 쓰고, 승인한 것만 답니다.",
+    also: ["1 · 5 · 10 · 30km 선택", "평소 내 말투로", "동네 홍보"],
     demo: <SnsLocalDemo />,
   },
 ];
@@ -171,7 +191,7 @@ const order: Feature = {
   title: (
     <>
       <span className="ic ic-hue">
-        <MessageCircle aria-hidden className="line" strokeWidth={2.4} />
+        <IconMessageCircle aria-hidden className="line" strokeWidth={2.4} />
         카톡 · 문자
       </span>
       로 온 발주
@@ -231,7 +251,7 @@ export default function V2() {
         <section data-sec="hero" data-tone="dark" className="relative flex h-svh min-h-[600px] flex-col overflow-hidden">
           <div className="absolute inset-x-0 top-24 sm:top-28">
             <div className={wrap}>
-              <HeroDemo fill />
+              <HeroDemo />
             </div>
           </div>
           <div aria-hidden className="fade-hero pointer-events-none absolute inset-x-0 bottom-0" />
@@ -275,7 +295,7 @@ export default function V2() {
               매장 SNS는{" "}
               <span className="whitespace-nowrap text-ink">
                 <span className="ic ic-mark" data-hue="violet">
-                  <Send aria-hidden />
+                  <IconSend aria-hidden />
                   매일
                 </span>{" "}
                 올리고 답하고,
@@ -283,7 +303,7 @@ export default function V2() {
               쌓이는 리뷰에는{" "}
               <span className="whitespace-nowrap">
                 <span className="ic ic-mark" data-hue="yellow">
-                  <Star aria-hidden />
+                  <IconStar aria-hidden />
                   답글 초안
                 </span>
                 을 써 두고,
@@ -327,11 +347,10 @@ export default function V2() {
           {/* 파일럿에서 나온 숫자 */}
           <div className={`${wrap} pb-28 sm:pb-40`}>
             <Reveal>
-              <dl className="grid border-t border-line-strong sm:grid-cols-3">
+              <dl className="grid border-t border-line-strong sm:grid-cols-2">
                 {[
                   ["+114%", "게시물 상호작용"],
                   ["+54%", "프로필 방문"],
-                  ["80계정", "하루 지역 소통"],
                 ].map(([v, k]) => (
                   <div key={k} className="border-b border-line py-6 sm:border-b-0 sm:py-8">
                     <dd className="num text-h3 font-semibold tracking-[-0.02em] sm:text-h1">{v}</dd>
@@ -449,18 +468,7 @@ export default function V2() {
         </section>
       </main>
 
-      <footer data-sec="footer" data-tone="dark" className="border-t border-line">
-        <div className={`${wrap} flex flex-col gap-2 py-8 text-body-xs text-ink-3 sm:flex-row sm:justify-between`}>
-          <p className="font-medium text-ink">더비서</p>
-          <ExampleNote className="sm:text-body-xs" />
-          <p>
-            <Link href="/privacy" className="underline">
-              개인정보처리방침
-            </Link>{" "}
-            · © 2026 더비서
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
 
     </>
   );
