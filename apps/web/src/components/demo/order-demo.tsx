@@ -1,8 +1,9 @@
 "use client";
 
-import { Check, FileSpreadsheet, Inbox, Package, Truck } from "lucide-react";
+import { IconCheck, IconFileSpreadsheet, IconInbox, IconPackage, IconTruck } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
-import { Cursor, Panel } from "./parts";
+import { Cursor } from "./parts";
+import { Block } from "./product";
 import { useLoop } from "./use-scene";
 
 /*
@@ -32,9 +33,9 @@ const rows = [
 ];
 // 표가 채워진 뒤 저절로 이어지는 일. at = 끝나는 장면
 const stages = [
-  { name: "엑셀 저장", Icon: FileSpreadsheet, at: 5 },
-  { name: "물류 발주", Icon: Truck, at: 6 },
-  { name: "택배 접수", Icon: Package, at: 7 },
+  { name: "엑셀 저장", Icon: IconFileSpreadsheet, at: 5 },
+  { name: "물류 발주", Icon: IconTruck, at: 6 },
+  { name: "택배 접수", Icon: IconPackage, at: 7 },
 ];
 const words = chats.flatMap((c) => c.parts.filter((_, i) => i % 2 === 1));
 // 대화마다 앞에서 몇 개의 낱말이 나왔는지
@@ -88,13 +89,13 @@ export function OrderDemo() {
       ref={ref}
       role="img"
       aria-label="점주들이 카톡과 문자로 보낸 발주 글에서 AI가 매장, 품목, 수량을 읽어 표로 옮기고, 수량이 애매한 한 줄만 본사가 확인하면 엑셀 저장, 물류 발주, 택배 접수까지 이어지는 화면"
-      className="mock relative rounded-(--radius-window) bg-app p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
+      className="mock nx relative rounded-(--radius-window) bg-surface p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
     >
       <div aria-hidden className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         {/* 점주들이 보낸 메시지. 메신저 화면을 캡처한 그림처럼 읽는다 */}
-        <div className="relative flex flex-col overflow-hidden rounded-(--radius-card) bg-[#dbe4ec] p-4 sm:p-5">
+        <div className="relative flex flex-col overflow-hidden rounded-[24px] bg-[#dbe4ec] p-4 sm:p-5">
           <div className="flex items-center gap-2">
-            <Inbox size={16} strokeWidth={2} className="text-ink-2" />
+            <IconInbox size={16} strokeWidth={2} className="text-ink-2" />
             <p className="text-body-xs font-semibold">들어온 발주</p>
             <span className="text-caption text-ink-2">카톡 3 · 문자 1</span>
           </div>
@@ -137,12 +138,12 @@ export function OrderDemo() {
         </div>
 
         {/* 읽은 내용이 채워지는 발주표 */}
-        <Panel className="flex flex-col p-4 sm:p-5">
+        <Block className="flex flex-col p-4 sm:p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-body-s font-semibold">오늘 발주</p>
             <span
               key={status}
-              className={`fade-in rounded-full px-2.5 py-1 text-caption font-medium ${
+              className={`fade-in rounded-[6px] px-2 py-1 text-caption font-medium ${
                 done ? "bg-good-soft text-good-ink" : step >= 3 && step < 5 ? "bg-warn-soft text-warn-ink" : "bg-sunken text-ink-2"
               }`}
             >
@@ -189,7 +190,7 @@ export function OrderDemo() {
                     className={`grid size-5 place-items-center justify-self-end rounded-full bg-good text-white transition-[opacity,transform] duration-300 ${sent ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
                     style={{ transitionDelay: sent ? `${k * 90}ms` : "0ms" }}
                   >
-                    <Check size={12} strokeWidth={3} />
+                    <IconCheck size={12} strokeWidth={3} />
                   </span>
                 </li>
               );
@@ -223,7 +224,7 @@ export function OrderDemo() {
               );
             })}
           </ol>
-        </Panel>
+        </Block>
 
         {words.map((w, k) => (
           <span

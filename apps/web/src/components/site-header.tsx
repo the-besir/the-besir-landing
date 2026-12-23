@@ -2,6 +2,7 @@
 
 import { ButtonLink } from "@the-besir/ui/button";
 import { useEffect, useRef } from "react";
+import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 // 상단 바. 지금 바로 아래에 있는 섹션의 톤을 따라간다 (블랙 섹션 위에서는 블랙).
@@ -46,8 +47,8 @@ export function SiteHeader({
       className="sticky top-0 z-20 -mb-16 border-b border-line bg-page/85 backdrop-blur-md transition-colors duration-300"
     >
       <div className="flex h-16 w-full items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#" className="text-title-s font-semibold tracking-tight">
-          더비서
+        <a href="#">
+          <Logo />
         </a>
         <nav className="hidden gap-8 text-body-xs text-ink-2 md:flex">
           {items.map(([href, label]) => (

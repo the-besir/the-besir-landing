@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 | 더비서",
@@ -150,12 +151,7 @@ export default function PrivacyPage() {
         </section>
       </main>
 
-      <footer data-tone="dark" className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-ink-3 sm:flex-row sm:justify-between sm:px-6">
-          <p className="font-medium text-ink">더비서</p>
-          <p>© 2026 더비서</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
