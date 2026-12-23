@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://the-besir.info"),
   title: "더비서 | 프랜차이즈 브랜드의 24시간 AI 비서",
   description:
     "전 매장 매출 · 마케팅 · 리뷰 · 발주를 한 화면에. 데이터로 성장하고, 반복 업무는 AI가 합니다.",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     locale: "ko_KR",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
