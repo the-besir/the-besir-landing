@@ -126,7 +126,7 @@ export function SnsPostDemo() {
     <div
       ref={ref}
       role="img"
-      aria-label="AI가 쓴 게시물 초안에 사진과 글이 채워지고, 승인하면 매장 계정의 게시물 목록에 하나씩 올라가는 화면"
+      aria-label="더비서가 쓴 게시물 초안에 사진과 글이 채워지고, 승인하면 매장 계정의 게시물 목록에 하나씩 올라가는 화면"
       className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16"
     >
       {/* 초안을 쓰는 본사 화면 */}
@@ -138,7 +138,7 @@ export function SnsPostDemo() {
               <p className="mt-0.5 truncate text-caption text-ink-3">성수점 · {draft.title}</p>
             </div>
             <Tag tone={sent ? "good" : "mute"}>
-              {sent ? "게시됨" : step === 0 ? "쓰는 중" : "AI 초안"}
+              {sent ? "게시됨" : step === 0 ? "쓰는 중" : "더비서 초안"}
             </Tag>
           </div>
 

@@ -1,6 +1,8 @@
 @import "tailwindcss";
-@source "../../../../packages/ui/src";
-@import "../../../../packages/ui/src/tokens.css";
+@source "../../../../../packages/ui/src";
+/* 라이트 소개(/lite)는 자기 토큰을 따로 쓴다 */
+@source not "../../lite";
+@import "../../../../../packages/ui/src/tokens.css";
 
 /*
  * 더비서 디자인 토큰

@@ -153,7 +153,7 @@ export function SnsLocalDemo() {
             <p className="text-body-xs font-semibold">댓글과 답글</p>
             <p className="mt-2 text-label text-ink-2">“오늘 성수동 점심 뭐 먹지?”</p>
             <p className="mt-1 text-label font-medium">
-              <span className="mr-2 font-normal text-ink-3">AI</span>비 오는 날엔 뜨끈한 국밥 어떠세요?
+              <span className="mr-2 font-normal text-ink-3">더비서</span>비 오는 날엔 뜨끈한 국밥 어떠세요?
             </p>
             <div className="mt-auto flex justify-end gap-2 pt-3">
               <span className="nx-btn bg-sunken">고치기</span>

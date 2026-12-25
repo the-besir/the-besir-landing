@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** 랜딩에 쓰는 가상 브랜드. 화면 속 이름과 숫자는 전부 예시다. */
-export const BRAND = { name: "모락국밥", ai: "모락 AI", call: "모락아" };
+export const BRAND = { name: "모락국밥", ai: "모락 비서", call: "모락아" };
 
 /** 휴대폰 틀. 상태 표시줄과 홈 막대까지 그린다. 안쪽 높이는 610px로 고정이다. */
 export function Phone({ children }: { children: ReactNode }) {

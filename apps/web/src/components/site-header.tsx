@@ -1,7 +1,9 @@
 "use client";
 
+import { IconExternalLink } from "@tabler/icons-react";
 import { ButtonLink } from "@the-besir/ui/button";
 import { useEffect, useRef } from "react";
+import { LITE_URL } from "@/design/links";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
@@ -50,14 +52,19 @@ export function SiteHeader({
         <a href="#">
           <Logo />
         </a>
-        <nav className="hidden gap-8 text-body-xs text-ink-2 md:flex">
+        <nav className="mr-6 ml-auto hidden gap-5 text-body-xs text-ink-2 md:flex lg:mr-8 lg:gap-8">
           {items.map(([href, label]) => (
-            <a key={href} href={href} className="transition-colors duration-150 hover:text-ink">
+            <a key={href} href={href} className="whitespace-nowrap transition-colors duration-150 hover:text-ink">
               {label}
             </a>
           ))}
         </nav>
-        <div className={`flex items-center gap-2 ${contactHref ? "" : "md:hidden"}`}>
+        <div className="flex items-center gap-2">
+          {/* 개인 매장 사장님은 더비서 라이트로 */}
+          <ButtonLink href={LITE_URL} target="_blank" rel="noreferrer" variant="secondary" size="md" className="gap-1!">
+            개인 매장용 라이트
+            <IconExternalLink aria-hidden size={16} stroke={1.8} />
+          </ButtonLink>
           {contactHref && (
             <ButtonLink href={contactHref} size="md">
               도입 상담

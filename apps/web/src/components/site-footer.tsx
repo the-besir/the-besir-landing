@@ -14,7 +14,7 @@ const MENU: { title: string; items: [string, string][] }[] = [
   },
   {
     title: "자동화",
-    items: [["/#sns", "SNS"], ["/#order", "카톡 발주"], ["/#voice", "음성 비서"], ["/#office", "AI 오피스"]],
+    items: [["/#sns", "SNS"], ["/#order", "카톡 발주"], ["/#voice", "음성 비서"], ["/#office", "더비서 오피스"]],
   },
 ];
 const BIZ = ([
@@ -59,7 +59,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
             <Logo className="h-8" />
-            <p className="mt-4 text-body-s text-ink-2">프랜차이즈 브랜드의 24시간 AI 비서</p>
+            <p className="mt-4 text-body-s text-ink-2">프랜차이즈 브랜드의 24시간 비서</p>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1fr_2fr]">
             {MENU.map((g) => (

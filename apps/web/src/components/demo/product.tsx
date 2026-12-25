@@ -20,7 +20,7 @@ const NAV: { name: string; Icon: IconType }[][] = [
   [
     { name: "대시보드", Icon: IconLayoutDashboard },
     { name: "오늘의 브리핑", Icon: IconNews },
-    { name: "AI 비서", Icon: IconSparkles },
+    { name: "비서", Icon: IconSparkles },
     { name: "캘린더", Icon: IconCalendar },
   ],
   [
@@ -66,7 +66,7 @@ export function Block({ children, className = "" }: { children: ReactNode; class
 export function TopTools() {
   return (
     <div className="hidden items-center gap-1 sm:flex">
-      <Seg items={["관리자", "AI 본사"]} />
+      <Seg items={["관리자", "오피스"]} />
       <span className="relative ml-2 grid size-10 place-items-center">
         <IconBell size={20} strokeWidth={1.8} />
         <i className="num absolute top-0 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-caption font-semibold text-white not-italic">3</i>
@@ -172,7 +172,7 @@ const GO: { name: string; sub: string; Icon: IconType; hue?: string }[] = [
   { name: "네이버 리뷰", sub: "답글 필요 98건", Icon: IconStar, hue: "green" },
   { name: "인스타", sub: "팔로워 2,481", Icon: IconBrandInstagram, hue: "pink" },
   { name: "계약서", sub: "서명 대기 3건", Icon: IconFileText, hue: "cobalt" },
-  { name: "AI 비서", sub: "무엇이든 물어보기", Icon: IconSparkles },
+  { name: "비서", sub: "무엇이든 물어보기", Icon: IconSparkles },
 ];
 /** 자주 가는 곳. phone 이면 휴대폰 홈처럼 아이콘과 이름만 */
 export function Shortcuts({ phone = false }: { phone?: boolean }) {
