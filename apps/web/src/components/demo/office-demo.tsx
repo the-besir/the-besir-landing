@@ -18,7 +18,7 @@ const T: Record<string, Team> = {
   sales: { name: "매출팀", color: "#9be564", roles: ["일 매출", "성과 분석", "발주 현황"], cards: ["내일 아침 매출 보고"] },
   review: { name: "리뷰팀", color: "#b79bff", roles: ["플레이스", "인스타 댓글", "스레드 댓글"], cards: ["리뷰 답글 초안", "내 글 댓글 답글"] },
   account: { name: "회계팀", color: "#4fd6b8", roles: ["지출 · 비용", "가맹 정산", "월말 정산"], cards: [] },
-  web: { name: "AI·홈페이지팀", color: "#ff7eb6", roles: ["모락 AI", "홈페이지", "UI · UX"], cards: [] },
+  web: { name: "홈페이지팀", color: "#ff7eb6", roles: ["모락 비서", "홈페이지", "UI · UX"], cards: [] },
 };
 const leftRooms = [T.research, T.design, T.sns, T.sales];
 const rightRooms = [T.review, T.account, T.web];
@@ -118,20 +118,20 @@ export function OfficeDemo() {
     <div
       ref={ref}
       role="img"
-      aria-label="AI 본사 오피스. 팀별 방에서 AI 직원이 일하고, 디자인팀이 올린 포스터 시안이 결재함에 도착해 승인을 누르면 완료로 바뀐다"
+      aria-label="더비서 오피스. 팀별 방에서 더비서가 일하고, 디자인팀이 올린 포스터 시안이 결재함에 도착해 승인을 누르면 완료로 바뀐다"
       className="overflow-hidden rounded-(--radius-window) bg-[#0a0f19] text-white shadow-(--shadow-window) ring-1 ring-white/10"
     >
       <div aria-hidden>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/8 px-4 py-3 text-label">
           <p className="text-body-m font-bold">
-            모락국밥 <span className="text-[#ff9a4d]">AI 본사</span>
+            모락국밥 <span className="text-[#ff9a4d]">오피스</span>
           </p>
           <span className="flex items-center gap-1.5 rounded-full bg-[#ff6b6b]/10 px-2.5 py-1 text-caption font-bold tracking-[0.04em] text-[#ff6b6b] ring-1 ring-[#ff6b6b]/50">
             <i className="size-1.5 rounded-full bg-[#ff6b6b]" />
             LIVE
           </span>
           <p className="hidden font-medium text-white/70 sm:block">
-            AI 직원 <b className="font-bold text-[#4fd6b8]">24명</b> · <b className="font-bold text-[#4fd6b8]">7개 팀</b> · 비서실장 <b className="font-bold text-[#4fd6b8]">1명</b>
+            더비서 <b className="font-bold text-[#4fd6b8]">24명</b> · <b className="font-bold text-[#4fd6b8]">7개 팀</b> · 비서실장 <b className="font-bold text-[#4fd6b8]">1명</b>
           </p>
           <span className="ml-auto hidden items-center gap-1.5 rounded-[8px] px-2.5 py-1 text-caption font-semibold ring-1 ring-white/15 md:flex">
             <i className="size-2 rounded-full bg-[#4fd6b8]" />

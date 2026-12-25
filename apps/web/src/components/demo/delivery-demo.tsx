@@ -39,7 +39,7 @@ export function DeliveryDemo() {
   const need = Math.round(useRoll(done ? 2 : 3, 400));
 
   return (
-    <div ref={ref} role="img" aria-label="배민, 쿠팡이츠, 요기요, 땡겨요의 배달 매출을 한 번에 보고, 배달앱 리뷰에 AI가 쓴 답글을 승인해 등록하는 화면">
+    <div ref={ref} role="img" aria-label="배민, 쿠팡이츠, 요기요, 땡겨요의 배달 매출을 한 번에 보고, 배달앱 리뷰에 더비서가 쓴 답글을 승인해 등록하는 화면">
       <Sheet>
         <div aria-hidden className="grid gap-3 sm:gap-4 lg:grid-cols-2">
           <Block className="flex flex-col p-5 sm:p-7">
@@ -96,7 +96,7 @@ export function DeliveryDemo() {
               </p>
               <p className="mt-2 text-body-s text-pretty">{REVIEW}</p>
               <div className="mt-3 rounded-[12px] bg-sunken p-4">
-                <p className="text-label font-medium text-ink-2">AI 답글</p>
+                <p className="text-label font-medium text-ink-2">더비서 답글</p>
                 <div className="relative mt-1 text-body-s text-pretty">
                   <p className="invisible">{REPLY}</p>
                   <p className={`absolute inset-0 ${step === 1 ? "caret" : ""}`}>{reply}</p>

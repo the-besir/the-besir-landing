@@ -42,7 +42,7 @@ function Detail({ s }: { s: S }) {
       <div className="mt-5 rounded-[16px] bg-sunken p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <p className="text-label font-medium text-ink-2">답글</p>
-          {s.done ? <Tag tone="good">등록됨</Tag> : <Tag className="bg-surface">{s.step === 0 ? "작성 대기" : "AI 초안"}</Tag>}
+          {s.done ? <Tag tone="good">등록됨</Tag> : <Tag className="bg-surface">{s.step === 0 ? "작성 대기" : "더비서 초안"}</Tag>}
         </div>
         <div className="relative mt-2 text-body-s text-pretty">
           <p className="invisible">{REPLY}</p>
@@ -75,7 +75,7 @@ const LIST = [
 export function ReviewDemo() {
   const { ref, ...s } = useReply();
   return (
-    <div ref={ref} role="img" aria-label="답글 달 리뷰 목록에서 하나를 열면 AI가 답글 초안을 쓰고, 승인하면 등록되는 화면">
+    <div ref={ref} role="img" aria-label="답글 달 리뷰 목록에서 하나를 열면 더비서가 답글 초안을 쓰고, 승인하면 등록되는 화면">
       <Sheet>
         <div aria-hidden>
           <div className="flex flex-wrap items-center justify-between gap-3 px-2 pt-1 pb-4 sm:px-3">

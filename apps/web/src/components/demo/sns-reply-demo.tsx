@@ -92,7 +92,7 @@ function Row({ c, instant, onDone }: { c: Comment; instant: boolean; onDone: (c:
                   <div className="relative min-w-0 flex-1">
                     <p className="flex items-center gap-1.5 text-caption font-semibold">
                       {BRAND.name} 성수점
-                      <span className="rounded-full bg-surface px-1.5 font-medium text-accent-ink">AI 답글</span>
+                      <span className="rounded-full bg-surface px-1.5 font-medium text-accent-ink">더비서 답글</span>
                     </p>
                     <p className="mt-0.5 text-body-xs">
                       {words.map((w, k) => (
@@ -167,7 +167,7 @@ export function SnsReplyDemo() {
     <div
       ref={ref}
       role="img"
-      aria-label="게시물에 댓글이 달리면 AI가 답글을 달고, 불만이나 사실 확인이 필요한 질문은 답하지 않고 담당자에게 보고하는 화면"
+      aria-label="게시물에 댓글이 달리면 더비서가 답글을 달고, 불만이나 사실 확인이 필요한 질문은 답하지 않고 담당자에게 보고하는 화면"
       className="mock nx rounded-(--radius-window) bg-surface p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
     >
       <div aria-hidden className="grid gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:gap-4">

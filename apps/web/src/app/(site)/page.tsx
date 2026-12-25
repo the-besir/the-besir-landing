@@ -26,7 +26,7 @@ const NAV = [
   ["#order", "발주 자동화"],
   ["#delivery", "배달앱"],
   ["#voice", "음성 비서"],
-  ["#office", "AI 오피스"],
+  ["#office", "더비서 오피스"],
 ] as const;
 
 const wrap = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
@@ -133,7 +133,7 @@ const sns: Feature[] = [
     hue: "violet",
     title: (
       <>
-        초안은 AI가 쓰고
+        초안은 더비서가 쓰고
         <br />
         <span className="ic ic-vivid">
           <IconCheck aria-hidden strokeWidth={2.6} />
@@ -160,7 +160,7 @@ const sns: Feature[] = [
         도 달립니다
       </>
     ),
-    body: "AI 말투가 아니라 평소 내 말투 그대로, 사람처럼 답글을 답니다. 불만과 사실 확인이 필요한 질문은 답하지 않고 담당자에게 넘깁니다.",
+    body: "기계 같은 말투가 아니라 평소 내 말투 그대로, 사람처럼 답글을 답니다. 불만과 사실 확인이 필요한 질문은 답하지 않고 담당자에게 넘깁니다.",
     also: ["평소 내 말투로", "하루 최대 30개", "어려운 질문은 사람에게"],
     demo: <SnsReplyDemo />,
   },
@@ -178,7 +178,7 @@ const sns: Feature[] = [
         이웃에게 먼저 인사합니다
       </>
     ),
-    body: "반경을 고르면 그 안의 주민과 가게 계정을 찾아 팔로우하고, 댓글과 답글로 먼저 다가갑니다. AI 말투가 아니라 평소 내 말투로 쓰고, 승인한 것만 답니다.",
+    body: "반경을 고르면 그 안의 주민과 가게 계정을 찾아 팔로우하고, 댓글과 답글로 먼저 다가갑니다. 기계 같은 말투가 아니라 평소 내 말투로 쓰고, 승인한 것만 답니다.",
     also: ["1 · 5 · 10 · 30km 선택", "평소 내 말투로", "동네 홍보"],
     demo: <SnsLocalDemo />,
   },
@@ -199,7 +199,7 @@ const order: Feature = {
       옮겨 적지 마세요
     </>
   ),
-  body: "점주가 카톡이나 문자로 발주를 보내면 AI가 매장과 품목, 수량을 읽어 엑셀에 저장합니다. 저장한 내용 그대로 물류 발주와 택배 접수까지 끝냅니다.",
+  body: "점주가 카톡이나 문자로 발주를 보내면 더비서가 매장과 품목, 수량을 읽어 엑셀에 저장합니다. 저장한 내용 그대로 물류 발주와 택배 접수까지 끝냅니다.",
   also: ["OCR 자동 읽기", "엑셀 저장", "물류 발주 · 택배 접수"],
   demo: <OrderDemo />,
 };
@@ -210,7 +210,7 @@ const more: { name: string; body: string; tags: string[]; stage?: string }[] = [
   { name: "점주 앱", body: "점주는 말이나 글로 발주하고, 발주 현황 · 정산 · 공지를 앱 하나에서 봅니다.", tags: ["6자리 PIN", "음성 발주"] },
   { name: "전자 동의서", body: "광고 · 판촉 동의를 손가락 서명으로 받고, 동의율을 자동으로 계산합니다.", tags: ["손가락 서명", "동의율 자동 계산"] },
   { name: "가맹 관리", body: "가맹 개설 진행, 매장 점검, 계약서, 점주 손익까지 본사 화면에서 관리합니다.", tags: ["점검 22개 항목", "계약서 관리"] },
-  { name: "AI 상담", body: "계약서 사진이나 PDF를 올리면 법률 · 상표 · 가맹 분쟁을 1차로 검토합니다. 최종 판단은 전문가에게 받도록 안내합니다.", tags: ["1차 자문"] },
+  { name: "계약서 검토", body: "계약서 사진이나 PDF를 올리면 더비서가 법률 · 상표 · 가맹 분쟁을 1차로 검토합니다. 최종 판단은 전문가에게 받도록 안내합니다.", tags: ["1차 자문"] },
   { name: "캘린더 · 브리핑", body: "계약 만료 · 로열티 · 세무 일정이 캘린더에 자동으로 표시되고, 아침 브리핑은 목소리로 듣습니다.", tags: ["일정 자동 표시", "음성 브리핑"] },
   { name: "맞춤 개발", body: "브랜드에 필요한 기능은 요청을 받아 설계하고, 개발해 반영합니다.", tags: ["생산계획 연동", "행사 관리"] },
   { name: "인테리어 ERP", body: "외식업 밖으로도 넓히고 있습니다. 상담 · 3D 시안 · 견적 · 공정을 한 흐름으로 잇습니다.", tags: ["업종 확장"], stage: "데모 단계" },
@@ -260,7 +260,7 @@ export default function V2() {
             <h1 className="text-h5 font-semibold tracking-[-0.03em] sm:text-h1">
               더비서
               <br />
-              프랜차이즈 브랜드의 24시간 AI 비서
+              프랜차이즈 브랜드의 24시간 비서
               <br />
               <span className="text-ink-3">매출부터 발주까지 한 화면에서</span>
             </h1>
@@ -284,7 +284,7 @@ export default function V2() {
               </Reveal>
             </h2>
             <Reveal as="p" delay={200} className="lead mx-auto mt-20 max-w-[900px] text-ink-3 text-balance sm:mt-28">
-              더비서는 프랜차이즈 본사를 위한 AI 비서입니다. <span className="whitespace-nowrap text-ink">전 매장 매출을</span>{" "}
+              더비서는 프랜차이즈 본사를 위한 비서입니다. <span className="whitespace-nowrap text-ink">전 매장 매출을</span>{" "}
               <span className="whitespace-nowrap text-ink">
                 <span className="ic ic-mark" data-hue="green">
                   <Bars />
@@ -400,7 +400,7 @@ export default function V2() {
           <div className={`${wrap} py-28 sm:py-40`}>
             <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-16">
               <Reveal as="h2" className="d2">
-                AI 직원
+                더비서
                 <span className="ic ic-hue num" data-hue="purple">24명</span>이 일하고,
                 <br />
                 결재는 사람이 합니다
@@ -452,7 +452,7 @@ export default function V2() {
             <Reveal as="h2" className="d1">
               우리 브랜드 이름의
               <br />
-              AI 비서
+              24시간 비서
             </Reveal>
             <Reveal as="p" delay={140} className="mx-auto mt-8 max-w-md text-body-l text-ink-2 text-pretty">
               브랜드 이름으로 데모를 보여 드리고, 일부 매장부터 파일럿으로 시작합니다.

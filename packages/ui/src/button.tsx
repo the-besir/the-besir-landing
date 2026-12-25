@@ -4,7 +4,7 @@ type Variant = "primary" | "secondary" | "quiet";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "inline-flex items-center justify-center gap-2 rounded-[12px] font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 const sizes: Record<Size, string> = {
   md: "h-10 px-4 text-body-xs",
@@ -13,7 +13,7 @@ const sizes: Record<Size, string> = {
 
 const variants: Record<Variant, string> = {
   primary: "bg-ink text-on-ink hover:bg-ink-soft",
-  secondary: "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-line-strong)] hover:bg-sunken",
+  secondary: "bg-ink/8 text-ink hover:bg-ink/14",
   quiet: "text-ink-2 hover:text-ink hover:bg-ink/5",
 };
 

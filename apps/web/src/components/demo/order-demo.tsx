@@ -88,7 +88,7 @@ export function OrderDemo() {
     <div
       ref={ref}
       role="img"
-      aria-label="점주들이 카톡과 문자로 보낸 발주 글에서 AI가 매장, 품목, 수량을 읽어 표로 옮기고, 수량이 애매한 한 줄만 본사가 확인하면 엑셀 저장, 물류 발주, 택배 접수까지 이어지는 화면"
+      aria-label="점주들이 카톡과 문자로 보낸 발주 글에서 더비서가 매장, 품목, 수량을 읽어 표로 옮기고, 수량이 애매한 한 줄만 본사가 확인하면 엑셀 저장, 물류 발주, 택배 접수까지 이어지는 화면"
       className="mock nx relative rounded-(--radius-window) bg-surface p-3 shadow-(--shadow-window) ring-1 ring-line sm:p-4"
     >
       <div aria-hidden className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
