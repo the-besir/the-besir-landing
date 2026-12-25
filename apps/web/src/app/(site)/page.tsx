@@ -260,7 +260,7 @@ export default function V2() {
             <h1 className="text-h5 font-semibold tracking-[-0.03em] sm:text-h1">
               더비서
               <br />
-              프랜차이즈 브랜드의 24시간 비서
+              프랜차이즈 브랜드의 <span className="whitespace-nowrap">24시간 비서</span>
               <br />
               <span className="text-ink-3">매출부터 발주까지 한 화면에서</span>
             </h1>
